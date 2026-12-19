@@ -2,6 +2,14 @@
 <html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
+  <!-- =====================================================================
+       THEME: change the one word below, save, and refresh.
+       Options:  "sunset"  |  "nebula"  |  "emerald"  |  "ember"
+       ===================================================================== -->
+  <script>
+    const THEME = "sunset";
+    document.documentElement.setAttribute("data-theme", THEME);
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Muhammad Hamza Khan | Research &amp; Engineering Portfolio</title>
   <meta name="description" content="Research &amp; Engineering Portfolio of Muhammad Hamza Khan — B.S. Electronics, Gold Medalist (University of Peshawar). Deep Learning, Signal Processing, Hyperparameter Optimization, Computer Architecture, and Intelligent Systems." />
@@ -12,7 +20,7 @@
   <!-- Google Fonts: Inter & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <!-- Font Awesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
@@ -26,17 +34,9 @@
             mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
           },
           colors: {
-            base: {
-              950: '#040912',
-              900: '#060E1A',
-              850: '#081221',
-              800: '#0A1525',
-              750: '#0E1C31',
-            },
-            accent: {
-              sky: '#38BDF8',
-              blue: '#60A5FA',
-            }
+            base: { 950: 'rgb(var(--b950) / <alpha-value>)', 900: 'rgb(var(--b900) / <alpha-value>)', 850: 'rgb(var(--b850) / <alpha-value>)', 800: 'rgb(var(--b800) / <alpha-value>)', 750: 'rgb(var(--b750) / <alpha-value>)' },
+            sky: { 300: 'rgb(var(--a300) / <alpha-value>)', 400: 'rgb(var(--a400) / <alpha-value>)', 500: 'rgb(var(--a500) / <alpha-value>)' },
+            amber: { 300: '#FCD34D', 400: '#FBBF24', 500: '#F59E0B' }
           }
         }
       }
@@ -155,6 +155,59 @@
         linear-gradient(to bottom, rgba(148, 163, 184, 0.035) 1px, transparent 1px);
       background-size: 48px 48px;
     }
+
+    /* ===== Design layer: themes ===== */
+    :root, [data-theme="sunset"] { --b950:10 5 20; --b900:19 10 36; --b850:24 13 46; --b800:30 17 56; --b750:40 24 74; --a300:249 168 212; --a400:244 114 182; --a500:236 72 153; --g1:255 122 168; --g2:255 179 107; --g3:167 139 250; }
+    [data-theme="nebula"]  { --b950:5 6 22; --b900:10 11 34; --b850:14 15 44; --b800:19 20 56; --b750:28 29 78; --a300:196 181 253; --a400:167 139 250; --a500:139 92 246; --g1:167 139 250; --g2:34 211 238; --g3:244 114 182; }
+    [data-theme="emerald"] { --b950:3 12 10; --b900:6 20 17; --b850:8 26 22; --b800:11 33 28; --b750:16 46 39; --a300:110 231 183; --a400:52 211 153; --a500:16 185 129; --g1:52 211 153; --g2:163 230 53; --g3:34 211 238; }
+    [data-theme="ember"]   { --b950:12 8 6; --b900:20 14 11; --b850:26 18 14; --b800:33 23 18; --b750:46 32 25; --a300:253 186 116; --a400:251 146 60; --a500:249 115 22; --g1:251 146 60; --g2:250 204 21; --g3:244 63 94; }
+
+    body {
+      color: #E8E6F0;
+      background:
+        radial-gradient(900px 520px at 10% -4%, rgb(var(--g1) / .18), transparent 60%),
+        radial-gradient(800px 520px at 96% 6%, rgb(var(--g3) / .16), transparent 60%),
+        radial-gradient(900px 600px at 50% 106%, rgb(var(--g2) / .11), transparent 60%),
+        rgb(var(--b900));
+    }
+    @media (min-width: 768px) { body { background-attachment: fixed; } }
+
+    h1, h2, h3 { font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif; letter-spacing: -0.025em; }
+    h1[class] {
+      background: linear-gradient(100deg, #FFFFFF 0%, rgb(var(--a300)) 48%, rgb(var(--g2)) 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+
+    #scroll-progress { background: linear-gradient(90deg, rgb(var(--g1)), rgb(var(--g2)), rgb(var(--g3))); height: 3px; }
+    .heading-underline::after { background: linear-gradient(90deg, rgb(var(--g1)), rgb(var(--g2)), transparent); height: 3px; border-radius: 3px; }
+    .reveal.visible .heading-underline::after, .heading-underline.active::after { width: 96px; }
+
+    header.sticky { background: rgb(var(--b900) / .62) !important; backdrop-filter: blur(18px) saturate(1.5); -webkit-backdrop-filter: blur(18px) saturate(1.5); }
+
+    .editorial-card {
+      background: linear-gradient(160deg, rgb(255 255 255 / .075), rgb(255 255 255 / .02)), rgb(var(--b800) / .55);
+      border: 1px solid rgb(255 255 255 / .09);
+      box-shadow: inset 0 1px 0 rgb(255 255 255 / .09), 0 14px 34px -20px rgb(0 0 0 / .75);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    }
+    .editorial-card:hover {
+      background: linear-gradient(160deg, rgb(255 255 255 / .11), rgb(255 255 255 / .04)), rgb(var(--b750) / .65);
+      border-color: rgb(var(--g1) / .55);
+      box-shadow: inset 0 1px 0 rgb(255 255 255 / .14), 0 26px 54px -22px rgb(var(--g1) / .45);
+    }
+
+    a.bg-sky-400, button.bg-sky-400 {
+      background-image: linear-gradient(110deg, rgb(var(--g1)), rgb(var(--g2)));
+      box-shadow: 0 10px 28px -10px rgb(var(--g1) / .65);
+    }
+    a.bg-sky-400:hover, button.bg-sky-400:hover { filter: brightness(1.08) saturate(1.1); }
+
+    .ambient-glow { background: radial-gradient(closest-side, rgb(var(--g1) / .55), rgb(var(--g3) / .25) 55%, transparent); width: 760px !important; height: 420px !important; }
+    #hero-canvas { -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 22%, #000 78%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0%, #000 22%, #000 78%, transparent 100%); }
+    .bg-subtle-grid { background-size: 56px 56px; }
+ 
+    a:focus-visible, button:focus-visible { outline: 2px solid rgb(var(--a400)); outline-offset: 2px; }
+    @media (prefers-reduced-motion: reduce) { .ambient-glow, .reveal { animation: none !important; transition: none !important; } .reveal { opacity: 1; transform: none; } }
   </style>
 </head>
 
@@ -246,10 +299,10 @@
     <!-- HERO SECTION -->
     <section class="relative overflow-hidden bg-subtle-grid border-b border-slate-400/10">
       <!-- Ambient Neural / Grid Canvas -->
-      <canvas id="hero-canvas" class="absolute inset-0 w-full h-full pointer-events-none opacity-45" aria-hidden="true"></canvas>
+      <canvas id="hero-canvas" class="absolute inset-0 w-full h-full pointer-events-none opacity-80" aria-hidden="true"></canvas>
 
       <!-- Floating Ambient Glow -->
-      <div class="ambient-glow absolute -top-24 left-1/2 -translate-x-1/2 w-[560px] h-[340px] rounded-full bg-sky-500/15 blur-[110px] pointer-events-none" aria-hidden="true"></div>
+      <div class="ambient-glow absolute -top-24 left-1/2 -translate-x-1/2 w-[560px] h-[340px] rounded-full blur-[110px] pointer-events-none" aria-hidden="true"></div>
 
       <div class="relative max-w-6xl mx-auto px-5 sm:px-8 pt-24 pb-24 sm:pt-32 sm:pb-32">
         <div class="max-w-4xl">
@@ -370,10 +423,10 @@
                 Transformer-Based EEG Seizure Detection
               </h3>
               <p class="text-xs font-mono text-slate-400 mb-4">
-                Completed Undergraduate Research (Oct 2025 – Nov 2026) · MATLAB · Bonn University EEG Dataset
+                Completed Undergraduate Research (Oct 2025 – May 2026) · MATLAB · Bonn University EEG Dataset
               </p>
               <p class="text-sm sm:text-base text-slate-300 font-light leading-relaxed max-w-3xl mb-6">
-                A comparative deep learning research study optimizing Transformer models for epileptic seizure detection using Hyperband (HBO), Bayesian Optimization and Hyperband (BOHB), Particle Swarm Optimization (PSO), and Adaptive PSO (APSO). Includes complete results dashboard and all 21 research figures.
+                A comparative deep learning research study optimizing Transformer models for epileptic seizure detection using Hyperband (HBO), BOHB, Particle Swarm Optimization (PSO), and Adaptive PSO (APSO). Includes complete results dashboard and all 21 research figures.
               </p>
             </div>
             <div class="pt-4 border-t border-slate-400/10 flex items-center justify-between text-sm font-medium text-sky-400 group-hover:text-sky-300">
@@ -386,15 +439,17 @@
           <article onclick="navigateTo('project-2')" class="reveal reveal-delay-1 editorial-card rounded-2xl p-6 sm:p-7 cursor-pointer group flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between gap-2 mb-4">
-                <span class="font-mono text-[11px] uppercase tracking-wider text-slate-400">02 / Threshold-Based Analysis</span>
-                <span class="px-2 py-0.5 rounded bg-base-900 border border-slate-400/15 text-slate-400 font-mono text-[10px]">Under Update</span>
+                <span class="font-mono text-[11px] uppercase tracking-wider text-slate-400">02 / EEG Signal Complexity Research</span>
+                <span class="px-2 py-0.5 rounded bg-base-900 border border-sky-400/20 text-sky-300 font-mono text-[10px]">Code &amp; Figures Available</span>
               </div>
               <h3 class="text-xl sm:text-2xl font-bold text-slate-50 group-hover:text-sky-400 transition leading-snug">
-                Entropy-Based Analysis- Apr 2025- Sep 2025
+                Comparative Sample Entropy and Fuzzy Entropy Analysis of EEG Signals
               </h3>
+              <p class="text-xs font-mono text-slate-400 mt-3 mb-3">Original Project Period: Apr 2025 – Sep 2025 · MATLAB · Four EEG Dataset Investigations</p>
+              <p class="text-sm text-slate-300 font-light leading-relaxed">A comparative investigation of EEG signal complexity using Sample Entropy and Fuzzy Entropy, supported by MATLAB implementations, descriptive analysis, research abstract, and scientific visualizations. The public repository documents subsequent extensions across four datasets.</p>
             </div>
             <div class="pt-4 mt-8 border-t border-slate-400/10 flex items-center justify-between text-sm font-medium text-sky-400 group-hover:text-sky-300">
-              <span>View Project</span>
+              <span>Explore Research, Results &amp; Code</span>
               <i class="fa-solid fa-arrow-right group-hover:translate-x-1.5 transition-transform"></i>
             </div>
           </article>
@@ -403,15 +458,16 @@
           <article onclick="navigateTo('project-3')" class="reveal reveal-delay-2 editorial-card rounded-2xl p-6 sm:p-7 cursor-pointer group flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between gap-2 mb-4">
-                <span class="font-mono text-[11px] uppercase tracking-wider text-amber-300/90">03 / Ongoing Research</span>
+                <span class="font-mono text-[11px] uppercase tracking-wider text-amber-300/90">03 / Supervisor-Guided Research</span>
                 <span class="px-2 py-0.5 rounded bg-amber-500/10 border border-amber-400/25 text-amber-300 font-mono text-[10px]">Ongoing</span>
               </div>
               <h3 class="text-xl sm:text-2xl font-bold text-slate-50 group-hover:text-sky-400 transition leading-snug">
                 Hyperparameter Optimization for LSTM-Based Traffic Flow Forecasting
               </h3>
+              <p class="text-sm text-slate-300 font-light leading-relaxed mt-3">Ongoing time-series forecasting research exploring LSTM models, hyperparameter search strategies, and the effect of training optimizers. Comparative experiments and additional optimization methods are in progress.</p>
             </div>
             <div class="pt-4 mt-8 border-t border-slate-400/10 flex items-center justify-between text-sm font-medium text-sky-400 group-hover:text-sky-300">
-              <span>View Project</span>
+              <span>View Research Progress</span>
               <i class="fa-solid fa-arrow-right group-hover:translate-x-1.5 transition-transform"></i>
             </div>
           </article>
@@ -420,15 +476,16 @@
           <article onclick="navigateTo('project-4')" class="reveal reveal-delay-1 editorial-card rounded-2xl p-6 sm:p-7 cursor-pointer group flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between gap-2 mb-4">
-                <span class="font-mono text-[11px] uppercase tracking-wider text-slate-400">04 / Optical Communication</span>
+                <span class="font-mono text-[11px] uppercase tracking-wider text-slate-400">04 / Academic Engineering Prototype</span>
                 <span class="px-2 py-0.5 rounded bg-base-900 border border-slate-400/15 text-slate-400 font-mono text-[10px]">Completed</span>
               </div>
               <h3 class="text-xl sm:text-2xl font-bold text-slate-50 group-hover:text-sky-400 transition leading-snug">
                 Arduino-Based Optical Communication Systems
               </h3>
+              <p class="text-sm text-slate-300 font-light leading-relaxed mt-3">A two-Arduino optical text-communication prototype using LED–LDR signaling, with an alternative IR transmitter–receiver approach explored to address ambient-light interference.</p>
             </div>
             <div class="pt-4 mt-8 border-t border-slate-400/10 flex items-center justify-between text-sm font-medium text-sky-400 group-hover:text-sky-300">
-              <span>View Project</span>
+              <span>View Prototype Details</span>
               <i class="fa-solid fa-arrow-right group-hover:translate-x-1.5 transition-transform"></i>
             </div>
           </article>
@@ -437,15 +494,16 @@
           <article onclick="navigateTo('project-5')" class="reveal reveal-delay-2 editorial-card rounded-2xl p-6 sm:p-7 cursor-pointer group flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between gap-2 mb-4">
-                <span class="font-mono text-[11px] uppercase tracking-wider text-slate-400">05 / Engineering Prototype</span>
-                <span class="px-2 py-0.5 rounded bg-base-900 border border-slate-400/15 text-slate-400 font-mono text-[10px]">Completed</span>
+                <span class="font-mono text-[11px] uppercase tracking-wider text-slate-400">05 / Expo-Shortlisted Assistive Prototype</span>
+                <span class="px-2 py-0.5 rounded bg-base-900 border border-sky-400/20 text-sky-300 font-mono text-[10px]">Completed · Shortlisted</span>
               </div>
               <h3 class="text-xl sm:text-2xl font-bold text-slate-50 group-hover:text-sky-400 transition leading-snug">
-                Blind Detection System
+                Blind Detection System — Ultrasonic Assistive Glove
               </h3>
+              <p class="text-sm text-slate-300 font-light leading-relaxed mt-3">A battery-powered, glove-style obstacle-alert prototype using an ultrasonic sensor, LED indicator, and buzzer. Presented at a university project expo and shortlisted for the Hult Prize Business Expo.</p>
             </div>
             <div class="pt-4 mt-8 border-t border-slate-400/10 flex items-center justify-between text-sm font-medium text-sky-400 group-hover:text-sky-300">
-              <span>View Project</span>
+              <span>View Prototype &amp; Expo Recognition</span>
               <i class="fa-solid fa-arrow-right group-hover:translate-x-1.5 transition-transform"></i>
             </div>
           </article>
@@ -652,7 +710,7 @@
           <span class="px-3 py-1 rounded-full bg-amber-500/10 border border-amber-400/30 text-amber-300 font-mono text-xs">
             Submitted — Not Yet Published or Accepted
           </span>
-          <span class="font-mono text-xs text-slate-400">Oct 2025 – Nov 2026</span>
+          <span class="font-mono text-xs text-slate-400">Oct 2025 – May 2026</span>
         </div>
 
         <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-slate-50 leading-tight mb-4">
@@ -676,7 +734,7 @@
       <div class="editorial-card rounded-2xl p-6 sm:p-8">
         <h2 class="text-lg sm:text-xl font-bold text-slate-50 mb-3"><span class="font-mono text-sky-400 mr-2">01.</span>Abstract</h2>
         <p class="text-slate-300 text-sm sm:text-base font-light leading-relaxed">
-          Detection of early symptoms of epileptic seizure is of utmost significance in timely diagnosis and effective treatment. Traditional treatment procedures based on manual features extractions often exhibit deteriorated performance on Electro-Encephalogram (EEG) data due to random variations in the data. The integration of EEG signals with deep learning-based Transformer model is one of the effective approaches for early epileptic seizure detection due to its parallel learning capability, capturing signals variations and complexity. The deep learning models rely on well-tuned hyperparameters combinations for training to achieve optimal performance and maximize classification accuracy. To address these challenges, this study proposes EEG-based epileptic seizure detection framework using deep learning Transformer with its hyperparameters optimized and tuned by four different algorithms: Hyperband Optimization (HBO), Bayesian-optimized HBO (BOHB), Particle Swarm Optimization (PSO), and Adaptive PSO (APSO). The Bonn University EEG dataset is used to train the models and performance is evaluated on unseen test data using multiple evaluation metrics: Mean Square Error (MSE), Absolute Error (AE), Root Mean Square Error (RMSE), Cross Entropy Loss, and R² score. Overall, the EEG-based seizures detection framework using Transformer architecture with BOHB optimization algorithm provided superior and more stable performance compared to the rest of the models. 
+          Detection of early symptoms of epileptic seizure is of utmost significance in timely diagnosis and effective treatment. Traditional treatment procedures based on manual features extractions often exhibit deteriorated performance on Electro-Encephalogram (EEG) data due to random variations in the data. The integration of EEG signals with deep learning-based Transformer model is one of the effective approaches for early epileptic seizure detection due to its parallel learning capability, capturing signals variations and complexity. The deep learning models rely on well-tuned hyperparameters combinations for training to achieve optimal performance and maximize classification accuracy. To address these challenges, this study proposes EEG-based epileptic seizure detection framework using deep learning Transformer with its hyperparameters optimized and tuned by four different algorithms: Hyperband Optimization (HBO), Bayesian-optimized HBO (BOHB), Particle Swarm Optimization (PSO), and Adaptive PSO (APSO). The Bonn University EEG dataset is used to train the models and performance is evaluated on unseen test data using multiple evaluation metrics: Mean Square Error (MSE), Absolute Error (AE), Root Mean Square Error (RMSE), Cross Entropy Loss, and R² score. Overall, the EEG-based seizures detection framework using Transformer architecture with BOHB optimization algorithm provided superior and more stable performance compared to the rest of the models.
         </p>
       </div>
 
@@ -920,49 +978,552 @@
   </section>
 
   <!-- ===================================================================== -->
-  <!-- VIEWS 2–5: STRICTLY "PROJECT PAGE UNDER UPDATE"                       -->
+  <!-- VIEW 2: PROJECT 2 — MULTI-DATASET EEG ENTROPY ANALYSIS                -->
   <!-- ===================================================================== -->
-  <section id="view-project-2" class="page-view hidden min-h-[75vh] flex items-center justify-center px-5 py-20">
-    <div class="max-w-lg w-full editorial-card rounded-2xl p-8 sm:p-10 text-center">
-      <p class="font-mono text-[11px] uppercase tracking-widest text-sky-400 mb-3">Entropy-Based Analysis</p>
-      <h1 class="text-2xl sm:text-3xl font-bold text-slate-50 mb-3">Project Page Under Update</h1>
-      <p class="text-slate-300 text-sm sm:text-base font-light mb-8">This project page will be updated within the next 2 days.</p>
-      <button onclick="navigateTo('home', 'projects')" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-sky-400 hover:bg-sky-300 text-base-950 font-semibold text-sm transition cursor-pointer">
-        <i class="fa-solid fa-arrow-left"></i> Back to Projects
-      </button>
+  <section id="view-project-2" class="page-view hidden pb-24">
+    <div class="bg-subtle-grid border-b border-slate-400/10 py-14 sm:py-20">
+      <div class="max-w-5xl mx-auto px-5 sm:px-8">
+        <button onclick="navigateTo('home', 'projects')" class="inline-flex items-center gap-2 text-xs font-mono text-sky-400 hover:text-sky-300 mb-8 cursor-pointer">
+          <i class="fa-solid fa-arrow-left"></i> Back to Projects
+        </button>
+        <div class="flex flex-wrap items-center gap-3 mb-5">
+          <span class="px-3 py-1 rounded-full bg-sky-400/10 border border-sky-400/25 text-sky-300 font-mono text-xs">Research Analysis · Public Code &amp; Results</span>
+          <span class="font-mono text-xs text-slate-400">Original Project Period: Apr 2025 – Sep 2025</span>
+        </div>
+        <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-slate-50 leading-tight mb-4">Comparative Sample Entropy and Fuzzy Entropy Analysis of EEG Signals</h1>
+        <p class="text-slate-300 text-base sm:text-lg font-light max-w-3xl mb-7">A multi-dataset investigation of nonlinear EEG signal complexity using Sample Entropy and Fuzzy Entropy, supported by MATLAB implementations, descriptive statistical analysis, a research abstract, and scientific visualizations.</p>
+        <div class="flex flex-wrap items-center gap-4">
+          <a href="https://github.com/mr-hmxa/EEG-Entropy-Analysis" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-sky-400 hover:bg-sky-300 text-base-950 font-semibold text-xs sm:text-sm transition"><i class="fa-brands fa-github"></i> Public GitHub Repository</a>
+          <a href="https://github.com/mr-hmxa/EEG-Entropy-Analysis/tree/main/Datasets" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-base-800 hover:bg-base-750 text-slate-100 border border-slate-400/20 font-medium text-xs sm:text-sm transition"><i class="fa-solid fa-chart-line text-sky-400"></i> Dataset Results &amp; Figures</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="max-w-5xl mx-auto px-5 sm:px-8 pt-12 space-y-8">
+      <div class="editorial-card rounded-2xl p-6 sm:p-8">
+        <h2 class="text-lg sm:text-xl font-bold text-slate-50 mb-4"><span class="font-mono text-sky-400 mr-2">01.</span>Research Abstract</h2>
+        <p class="text-slate-300 text-sm sm:text-base font-light leading-relaxed">Electroencephalography (EEG) signals exhibit complex, nonlinear, and time-varying dynamics. Characterizing these dynamics can help describe how EEG patterns vary across neurological conditions and seizure-related recording states. This project investigates two nonlinear time-series measures—Sample Entropy (SampEn) and Fuzzy Entropy (FuzzyEn)—as complementary descriptors of EEG signal complexity. The analysis spans four datasets: BEED, Epileptic Seizure Recognition, the original Bonn EEG dataset, and the Delhi EEG Seizure Stages dataset. These datasets provide different perspectives, including multichannel recordings, healthy and epilepsy-related categories, and pre-ictal, interictal, and ictal stages. MATLAB workflows were used to extract entropy features, summarize their distributions, and generate comparative visualizations. Across the investigated datasets, entropy values varied with recording condition and dataset context; the relative patterns were not identical for every dataset or for both measures. In the Delhi dataset, both measures showed the descriptive ordering Interictal &gt; Pre-Ictal &gt; Ictal, while the original Bonn analysis showed generally lower mean entropy in seizure-related recordings than in healthy recordings. These observations indicate that entropy measures can characterize condition-related variations in EEG recordings, but they do not establish a universal entropy pattern, statistical significance, clinical diagnostic performance, or standalone seizure-prediction capability. The project provides a reproducible exploratory framework for studying entropy-based EEG representations and motivates further work on parameter consistency, cross-dataset validation, and feature robustness.</p>
+        <p class="text-xs text-slate-400 mt-4"><strong class="text-slate-300">Keywords:</strong> EEG, Sample Entropy, Fuzzy Entropy, Signal Complexity, Nonlinear Time-Series Analysis, Biomedical Signal Processing.</p>
+      </div>
+
+      <div class="editorial-card rounded-2xl p-6 sm:p-8">
+        <h2 class="text-lg sm:text-xl font-bold text-slate-50 mb-3"><span class="font-mono text-sky-400 mr-2">02.</span>Research Objective</h2>
+        <p class="text-slate-300 text-sm sm:text-base font-light leading-relaxed mb-4">The objective was to investigate how Sample Entropy and Fuzzy Entropy represent EEG signal complexity across different datasets and recording conditions, and to examine where their descriptive patterns agree or differ.</p>
+        <ul class="list-disc pl-5 space-y-2 text-slate-300 text-sm sm:text-base font-light">
+          <li>Implement MATLAB-based Sample Entropy and Fuzzy Entropy feature extraction.</li>
+          <li>Examine entropy distributions across multiple EEG datasets and labeled conditions.</li>
+          <li>Compare the descriptive behavior of the two entropy measures.</li>
+          <li>Produce statistical summaries and publication-quality figures for transparent inspection.</li>
+        </ul>
+      </div>
+
+      <div class="editorial-card rounded-2xl p-6 sm:p-8">
+        <h2 class="text-lg sm:text-xl font-bold text-slate-50 mb-5"><span class="font-mono text-sky-400 mr-2">03.</span>Datasets Investigated</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div class="bg-base-900 rounded-xl p-5 border border-slate-400/15">
+            <h3 class="text-base font-bold text-slate-50 mb-2">BEED</h3>
+            <p class="text-sm text-slate-300 font-light leading-relaxed">Multichannel EEG analysis across healthy, generalized seizure, focal seizure, and seizure-event categories, with 16 EEG channels.</p>
+          </div>
+          <div class="bg-base-900 rounded-xl p-5 border border-slate-400/15">
+            <h3 class="text-base font-bold text-slate-50 mb-2">Epileptic Seizure Recognition</h3>
+            <p class="text-sm text-slate-300 font-light leading-relaxed">Five labeled categories covering seizure activity, tumor-affected and tumor-patient healthy regions, and healthy eyes-open / eyes-closed recordings. This is a repackaged and restructured Bonn-derived dataset, not an independent original acquisition.</p>
+          </div>
+          <div class="bg-base-900 rounded-xl p-5 border border-slate-400/15">
+            <h3 class="text-base font-bold text-slate-50 mb-2">Original Bonn EEG Dataset</h3>
+            <p class="text-sm text-slate-300 font-light leading-relaxed">Five recording sets (Z, O, N, F, and S) representing healthy, seizure-free, and seizure-activity conditions; 100 recordings per set.</p>
+          </div>
+          <div class="bg-base-900 rounded-xl p-5 border border-slate-400/15">
+            <h3 class="text-base font-bold text-slate-50 mb-2">Delhi EEG Seizure Stages</h3>
+            <p class="text-sm text-slate-300 font-light leading-relaxed">Recordings grouped into Pre-Ictal, Interictal, and Ictal stages, with 50 recordings per stage from the described dataset.</p>
+          </div>
+        </div>
+        <p class="text-xs text-slate-400 mt-4">Dataset-specific recording details, source information, preprocessing, and citation requirements are documented in the public repository.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="editorial-card rounded-2xl p-6 sm:p-7">
+          <h2 class="text-lg font-bold text-slate-50 mb-3"><span class="font-mono text-sky-400 mr-2">04.</span>Entropy Feature Extraction</h2>
+          <p class="text-slate-300 text-sm font-light leading-relaxed">Sample Entropy estimates the likelihood that similar signal patterns remain similar as pattern length increases. Fuzzy Entropy uses fuzzy membership to assess pattern similarity. Both measures were applied to the dataset-specific EEG recordings using MATLAB implementations.</p>
+        </div>
+        <div class="editorial-card rounded-2xl p-6 sm:p-7">
+          <h2 class="text-lg font-bold text-slate-50 mb-3"><span class="font-mono text-sky-400 mr-2">05.</span>Statistical Analysis</h2>
+          <p class="text-slate-300 text-sm font-light leading-relaxed">Extracted values were examined using descriptive statistics and visual comparisons, including mean, standard deviation, median, range, interquartile range, sorted comparisons, boxplots, distribution plots, and mean ± standard deviation figures.</p>
+        </div>
+      </div>
+
+      <div class="editorial-card rounded-2xl p-6 sm:p-8">
+        <h2 class="text-lg sm:text-xl font-bold text-slate-50 mb-4"><span class="font-mono text-sky-400 mr-2">06.</span>Descriptive Observations</h2>
+        <div class="space-y-4 text-slate-300 text-sm sm:text-base font-light leading-relaxed">
+          <p><strong class="text-slate-100">Original Bonn EEG:</strong> Sample Entropy showed a decreasing mean from healthy eyes-open recordings toward seizure activity. Fuzzy Entropy also showed lower mean values in epilepsy-related recordings than in healthy recordings, although its detailed ordering differed.</p>
+          <p><strong class="text-slate-100">Delhi EEG:</strong> Both measures showed the same descriptive mean ordering across the three stages: <strong class="text-sky-300">Interictal &gt; Pre-Ictal &gt; Ictal</strong>.</p>
+          <p><strong class="text-slate-100">Epileptic Seizure Recognition:</strong> Both measures showed the same ordering of category means in the repository's descriptive analysis, from seizure activity through the other labeled conditions toward healthy eyes-open recordings.</p>
+          <p><strong class="text-slate-100">BEED:</strong> The investigation extends the analysis to multichannel recordings and multiple seizure-related categories.</p>
+        </div>
+        <div class="bg-base-900 rounded-xl p-5 border border-slate-400/15 mt-5">
+          <p class="font-mono text-[11px] uppercase tracking-wider text-sky-400 mb-2">Central Research Observation</p>
+          <p class="text-slate-100 text-base sm:text-lg font-medium">EEG entropy patterns depend on dataset and recording condition; they should not be assumed to follow one universal ordering.</p>
+        </div>
+      </div>
+
+  <div class="space-y-8">
+    <div class="editorial-card rounded-2xl p-6 sm:p-8">
+      <h2 class="text-lg sm:text-xl font-bold text-slate-50 mb-3"><span class="font-mono text-sky-400 mr-2">07.</span>Dataset-Wise Numerical Results &amp; Figure Gallery</h2>
+      <p class="text-slate-300 text-sm sm:text-base font-light leading-relaxed">The following section brings the numerical summaries and every published figure from the four dataset result folders directly into this project page. The tables report the repository's descriptive mean and standard deviation values; each graph can be clicked to view it at full size. Statistical workbooks are linked for detailed inspection.</p>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-5">
+        <div class="bg-base-900 rounded-xl p-4 border border-slate-400/10"><div class="text-2xl font-bold text-slate-50">4</div><div class="text-xs text-slate-400 mt-1">EEG datasets</div></div>
+        <div class="bg-base-900 rounded-xl p-4 border border-slate-400/10"><div class="text-2xl font-bold text-slate-50">30</div><div class="text-xs text-slate-400 mt-1">Published figures</div></div>
+        <div class="bg-base-900 rounded-xl p-4 border border-slate-400/10"><div class="text-2xl font-bold text-slate-50">2</div><div class="text-xs text-slate-400 mt-1">Entropy measures</div></div>
+        <div class="bg-base-900 rounded-xl p-4 border border-slate-400/10"><div class="text-2xl font-bold text-slate-50">4</div><div class="text-xs text-slate-400 mt-1">Statistical workbooks</div></div>
+      </div>
+      <p class="text-xs text-slate-400 mt-4">Figure images are served from the public GitHub repository. Select any figure to enlarge it using the existing site lightbox.</p>
+    </div>
+    
+      <article class="editorial-card rounded-2xl p-6 sm:p-8">
+        <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3 mb-5">
+          <div>
+            <h3 class="text-xl sm:text-2xl font-bold text-slate-50">BEED — Bangalore EEG Epilepsy Dataset</h3>
+            <p class="text-xs font-mono text-slate-400 mt-2">4 EEG classes · 16 feature channels · 160 derived observations per class (10 segments × 16 channels)</p>
+          </div>
+          <span class="px-2.5 py-1 rounded-full bg-sky-400/10 border border-sky-400/20 text-sky-300 font-mono text-[10px] whitespace-nowrap">Repository Results</span>
+        </div>
+        <div class="overflow-x-auto rounded-xl border border-slate-400/15">
+          <table class="w-full min-w-[650px] text-xs sm:text-sm text-left">
+            <thead class="bg-base-900"><tr><th class="px-3 py-3 text-slate-300 font-semibold">EEG Condition</th><th class="px-3 py-3 text-sky-300 font-semibold">Sample Entropy · Mean ± SD</th><th class="px-3 py-3 text-amber-300 font-semibold">Fuzzy Entropy · Mean ± SD</th></tr></thead>
+            <tbody><tr class="border-t border-slate-400/10"><td class="px-3 py-2.5 text-slate-200">Healthy Subjects</td><td class="px-3 py-2.5 text-slate-300 font-mono whitespace-nowrap">1.6032 ± 0.5758</td><td class="px-3 py-2.5 text-slate-300 font-mono whitespace-nowrap">1.0592 ± 0.0906</td></tr><tr class="border-t border-slate-400/10"><td class="px-3 py-2.5 text-slate-200">Focal Seizures</td><td class="px-3 py-2.5 text-slate-300 font-mono whitespace-nowrap">1.0593 ± 0.3270</td><td class="px-3 py-2.5 text-slate-300 font-mono whitespace-nowrap">0.5300 ± 0.1187</td></tr><tr class="border-t border-slate-400/10"><td class="px-3 py-2.5 text-slate-200">Generalized Seizures</td><td class="px-3 py-2.5 text-slate-300 font-mono whitespace-nowrap">0.5263 ± 0.1287</td><td class="px-3 py-2.5 text-slate-300 font-mono whitespace-nowrap">0.2899 ± 0.0739</td></tr><tr class="border-t border-slate-400/10"><td class="px-3 py-2.5 text-slate-200">Seizure Events</td><td class="px-3 py-2.5 text-slate-300 font-mono whitespace-nowrap">0.5839 ± 0.2239</td><td class="px-3 py-2.5 text-slate-300 font-mono whitespace-nowrap">0.2802 ± 0.0646</td></tr></tbody>
+          </table>
+        </div>
+        <p class="text-xs text-slate-400 leading-relaxed mt-3">The class-wise observations represent processed segments across channels, not independent subjects.</p>
+        
+        <div class="mt-6">
+          <h4 class="font-mono text-[11px] uppercase tracking-[0.16em] text-sky-300 mb-3">Sample Entropy Visualizations</h4>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <figure class="bg-base-900 border border-slate-400/15 rounded-xl p-3 sm:p-4">
+            <img src="https://raw.githubusercontent.com/mr-hmxa/EEG-Entropy-Analysis/main/Datasets/BEED/Results/Sample_Entropy_Comparison.png" alt="Sample Entropy — Class Comparison — BEED" loading="lazy" decoding="async" class="zoomable-fig w-full h-auto max-h-[430px] object-contain mx-auto rounded-lg bg-white p-2" onclick="openLightbox(this)" />
+            <figcaption class="text-xs font-mono text-slate-300 mt-3 text-center">Sample Entropy — Class Comparison</figcaption>
+          </figure>
+          <figure class="bg-base-900 border border-slate-400/15 rounded-xl p-3 sm:p-4">
+            <img src="https://raw.githubusercontent.com/mr-hmxa/EEG-Entropy-Analysis/main/Datasets/BEED/Results/Sample_Entropy_Boxplot.png" alt="Sample Entropy — Distribution Boxplot — BEED" loading="lazy" decoding="async" class="zoomable-fig w-full h-auto max-h-[430px] object-contain mx-auto rounded-lg bg-white p-2" onclick="openLightbox(this)" />
+            <figcaption class="text-xs font-mono text-slate-300 mt-3 text-center">Sample Entropy — Distribution Boxplot</figcaption>
+          </figure>
+          <figure class="bg-base-900 border border-slate-400/15 rounded-xl p-3 sm:p-4">
+            <img src="https://raw.githubusercontent.com/mr-hmxa/EEG-Entropy-Analysis/main/Datasets/BEED/Results/Sample_Entropy_Heatmap.png" alt="Sample Entropy — Channel-wise Mean Heatmap — BEED" loading="lazy" decoding="async" class="zoomable-fig w-full h-auto max-h-[430px] object-contain mx-auto rounded-lg bg-white p-2" onclick="openLightbox(this)" />
+            <figcaption class="text-xs font-mono text-slate-300 mt-3 text-center">Sample Entropy — Channel-wise Mean Heatmap</figcaption>
+          </figure>
+          </div>
+        </div>
+        
+        <div class="mt-6">
+          <h4 class="font-mono text-[11px] uppercase tracking-[0.16em] text-amber-300 mb-3">Fuzzy Entropy Visualizations</h4>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <figure class="bg-base-900 border border-slate-400/15 rounded-xl p-3 sm:p-4">
+            <img src="https://raw.githubusercontent.com/mr-hmxa/EEG-Entropy-Analysis/main/Datasets/BEED/Results/Fuzzy_Entropy_Comparison.png" alt="Fuzzy Entropy — Class Comparison — BEED" loading="lazy" decoding="async" class="zoomable-fig w-full h-auto max-h-[430px] object-contain mx-auto rounded-lg bg-white p-2" onclick="openLightbox(this)" />
+            <figcaption class="text-xs font-mono text-slate-300 mt-3 text-center">Fuzzy Entropy — Class Comparison</figcaption>
+          </figure>
+          <figure class="bg-base-900 border border-slate-400/15 rounded-xl p-3 sm:p-4">
+            <img src="https://raw.githubusercontent.com/mr-hmxa/EEG-Entropy-Analysis/main/Datasets/BEED/Results/Fuzzy_Entropy_Boxplot.png" alt="Fuzzy Entropy — Distribution Boxplot — BEED" loading="lazy" decoding="async" class="zoomable-fig w-full h-auto max-h-[430px] object-contain mx-auto rounded-lg bg-white p-2" onclick="openLightbox(this)" />
+            <figcaption class="text-xs font-mono text-slate-300 mt-3 text-center">Fuzzy Entropy — Distribution Boxplot</figcaption>
+          </figure>
+          <figure class="bg-base-900 border border-slate-400/15 rounded-xl p-3 sm:p-4">
+            <img src="https://raw.githubusercontent.com/mr-hmxa/EEG-Entropy-Analysis/main/Datasets/BEED/Results/Fuzzy_Entropy_Heatmap.png" alt="Fuzzy Entropy — Channel-wise Mean Heatmap — BEED" loading="lazy" decoding="async" class="zoomable-fig w-full h-auto max-h-[430px] object-contain mx-auto rounded-lg bg-white p-2" onclick="openLightbox(this)" />
+            <figcaption class="text-xs font-mono text-slate-300 mt-3 text-center">Fuzzy Entropy — Channel-wise Mean Heatmap</figcaption>
+          </figure>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-3 mt-6 pt-5 border-t border-slate-400/10">
+          <a href="https://github.com/mr-hmxa/EEG-Entropy-Analysis/blob/main/Datasets/BEED/Results/BEED_Entropy_Numerical_Results.xlsx?raw=1" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-base-900 hover:bg-base-750 text-slate-200 border border-slate-400/20 text-xs font-medium transition"><i class="fa-solid fa-file-excel text-emerald-400"></i> Download Statistical Workbook</a>
+          <a href="https://github.com/mr-hmxa/EEG-Entropy-Analysis/tree/main/Datasets/BEED/Results" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-base-900 hover:bg-base-750 text-slate-200 border border-slate-400/20 text-xs font-medium transition"><i class="fa-brands fa-github text-sky-400"></i> Dataset Results on GitHub</a>
+        </div>
+      </article>
+      <article class="editorial-card rounded-2xl p-6 sm:p-8">
+        <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3 mb-5">
+          <div>
+            <h3 class="text-xl sm:text-2xl font-bold text-slate-50">Epileptic Seizure Recognition</h3>
+            <p class="text-xs font-mono text-slate-400 mt-2">5 labeled EEG classes · 2,300 segments per class · 11,500 segments overall</p>
+          </div>
+          <span class="px-2.5 py-1 rounded-full bg-sky-400/10 border border-sky-400/20 text-sky-300 font-mono text-[10px] whitespace-nowrap">Repository Results</span>
+        </div>
+        <div class="overflow-x-auto rounded-xl border border-slate-400/15">
+          <table class="w-full min-w-[650px] text-xs sm:text-sm text-left">
+            <thead class="bg-base-900"><tr><th class="px-3 py-3 text-slate-300 font-semibold">EEG Condition</th><th class="px-3 py-3 text-sky-300 font-semibold">Sample Entropy · Mean ± SD</th><th class="px-3 py-3 text-amber-300 font-semibold">Fuzzy Entropy · Mean ± SD</th></tr></thead>
+            <tbody><tr class="border-t border-slate-400/10"><td class="px-3 py-2.5 text-slate-200">Seizure Activity</td><td class="px-3 py-2.5 text-slate-300 font-mono whitespace-nowrap">0.44989 ± 0.17041</td><td class="px-3 py-2.5 text-slate-300 font-mono whitespace-nowrap">0.28309 ± 0.08978</td></tr><tr class="border-t border-slate-400/10"><td class="px-3 py-2.5 text-slate-200">Tumor-Affected Region</td><td class="px-3 py-2.5 text-slate-300 font-mono whitespace-nowrap">0.62603 ± 0.23276</td><td class="px-3 py-2.5 text-slate-300 font-mono whitespace-nowrap">0.29842 ± 0.10020</td></tr><tr class="border-t border-slate-400/10"><td class="px-3 py-2.5 text-slate-200">Tumor Patient — Healthy Brain Region</td><td class="px-3 py-2.5 text-slate-300 font-mono whitespace-nowrap">0.69489 ± 0.21818</td><td class="px-3 py-2.5 text-slate-300 font-mono whitespace-nowrap">0.31607 ± 0.09168</td></tr><tr class="border-t border-slate-400/10"><td class="px-3 py-2.5 text-slate-200">Healthy Volunteers — Eyes Closed</td><td class="px-3 py-2.5 text-slate-300 font-mono whitespace-nowrap">0.92780 ± 0.21379</td><td class="px-3 py-2.5 text-slate-300 font-mono whitespace-nowrap">0.49648 ± 0.06430</td></tr><tr class="border-t border-slate-400/10"><td class="px-3 py-2.5 text-slate-200">Healthy Volunteers — Eyes Open</td><td class="px-3 py-2.5 text-slate-300 font-mono whitespace-nowrap">1.03794 ± 0.21143</td><td class="px-3 py-2.5 text-slate-300 font-mono whitespace-nowrap">0.50192 ± 0.08735</td></tr></tbody>
+          </table>
+        </div>
+        <p class="text-xs text-slate-400 leading-relaxed mt-3">This is a restructured Bonn-derived dataset. Its segments are shuffled, so segment index must not be interpreted as chronological time. Fuzzy Entropy uses the implementation-specific tolerance convention documented in the repository.</p>
+        
+        <div class="mt-6">
+          <h4 class="font-mono text-[11px] uppercase tracking-[0.16em] text-sky-300 mb-3">Sample Entropy Visualizations</h4>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <figure class="bg-base-900 border border-slate-400/15 rounded-xl p-3 sm:p-4">
+            <img src="https://raw.githubusercontent.com/mr-hmxa/EEG-Entropy-Analysis/main/Datasets/Epileptic_Seizure_Recognition/Results/Sample_Entropy_Boxplot.png" alt="Sample Entropy — Boxplot — Epileptic Seizure Recognition" loading="lazy" decoding="async" class="zoomable-fig w-full h-auto max-h-[430px] object-contain mx-auto rounded-lg bg-white p-2" onclick="openLightbox(this)" />
+            <figcaption class="text-xs font-mono text-slate-300 mt-3 text-center">Sample Entropy — Boxplot</figcaption>
+          </figure>
+          <figure class="bg-base-900 border border-slate-400/15 rounded-xl p-3 sm:p-4">
+            <img src="https://raw.githubusercontent.com/mr-hmxa/EEG-Entropy-Analysis/main/Datasets/Epileptic_Seizure_Recognition/Results/Sample_Entropy_Distribution.png" alt="Sample Entropy — Distribution — Epileptic Seizure Recognition" loading="lazy" decoding="async" class="zoomable-fig w-full h-auto max-h-[430px] object-contain mx-auto rounded-lg bg-white p-2" onclick="openLightbox(this)" />
+            <figcaption class="text-xs font-mono text-slate-300 mt-3 text-center">Sample Entropy — Distribution</figcaption>
+          </figure>
+          <figure class="bg-base-900 border border-slate-400/15 rounded-xl p-3 sm:p-4">
+            <img src="https://raw.githubusercontent.com/mr-hmxa/EEG-Entropy-Analysis/main/Datasets/Epileptic_Seizure_Recognition/Results/Sample_Entropy_Mean_Comparison.png" alt="Sample Entropy — Mean ± SD Comparison — Epileptic Seizure Recognition" loading="lazy" decoding="async" class="zoomable-fig w-full h-auto max-h-[430px] object-contain mx-auto rounded-lg bg-white p-2" onclick="openLightbox(this)" />
+            <figcaption class="text-xs font-mono text-slate-300 mt-3 text-center">Sample Entropy — Mean ± SD Comparison</figcaption>
+          </figure>
+          <figure class="bg-base-900 border border-slate-400/15 rounded-xl p-3 sm:p-4">
+            <img src="https://raw.githubusercontent.com/mr-hmxa/EEG-Entropy-Analysis/main/Datasets/Epileptic_Seizure_Recognition/Results/Sample_Entropy_All_Classes.png" alt="Sample Entropy — All-Class Observations — Epileptic Seizure Recognition" loading="lazy" decoding="async" class="zoomable-fig w-full h-auto max-h-[430px] object-contain mx-auto rounded-lg bg-white p-2" onclick="openLightbox(this)" />
+            <figcaption class="text-xs font-mono text-slate-300 mt-3 text-center">Sample Entropy — All-Class Observations</figcaption>
+          </figure>
+          </div>
+        </div>
+        
+        <div class="mt-6">
+          <h4 class="font-mono text-[11px] uppercase tracking-[0.16em] text-amber-300 mb-3">Fuzzy Entropy Visualizations</h4>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <figure class="bg-base-900 border border-slate-400/15 rounded-xl p-3 sm:p-4">
+            <img src="https://raw.githubusercontent.com/mr-hmxa/EEG-Entropy-Analysis/main/Datasets/Epileptic_Seizure_Recognition/Results/Fuzzy_Entropy_Boxplot.png" alt="Fuzzy Entropy — Boxplot — Epileptic Seizure Recognition" loading="lazy" decoding="async" class="zoomable-fig w-full h-auto max-h-[430px] object-contain mx-auto rounded-lg bg-white p-2" onclick="openLightbox(this)" />
+            <figcaption class="text-xs font-mono text-slate-300 mt-3 text-center">Fuzzy Entropy — Boxplot</figcaption>
+          </figure>
+          <figure class="bg-base-900 border border-slate-400/15 rounded-xl p-3 sm:p-4">
+            <img src="https://raw.githubusercontent.com/mr-hmxa/EEG-Entropy-Analysis/main/Datasets/Epileptic_Seizure_Recognition/Results/Fuzzy_Entropy_Distribution.png" alt="Fuzzy Entropy — Distribution — Epileptic Seizure Recognition" loading="lazy" decoding="async" class="zoomable-fig w-full h-auto max-h-[430px] object-contain mx-auto rounded-lg bg-white p-2" onclick="openLightbox(this)" />
+            <figcaption class="text-xs font-mono text-slate-300 mt-3 text-center">Fuzzy Entropy — Distribution</figcaption>
+          </figure>
+          <figure class="bg-base-900 border border-slate-400/15 rounded-xl p-3 sm:p-4">
+            <img src="https://raw.githubusercontent.com/mr-hmxa/EEG-Entropy-Analysis/main/Datasets/Epileptic_Seizure_Recognition/Results/Fuzzy_Entropy_Mean_Comparison.png" alt="Fuzzy Entropy — Mean ± SD Comparison — Epileptic Seizure Recognition" loading="lazy" decoding="async" class="zoomable-fig w-full h-auto max-h-[430px] object-contain mx-auto rounded-lg bg-white p-2" onclick="openLightbox(this)" />
+            <figcaption class="text-xs font-mono text-slate-300 mt-3 text-center">Fuzzy Entropy — Mean ± SD Comparison</figcaption>
+          </figure>
+          <figure class="bg-base-900 border border-slate-400/15 rounded-xl p-3 sm:p-4">
+            <img src="https://raw.githubusercontent.com/mr-hmxa/EEG-Entropy-Analysis/main/Datasets/Epileptic_Seizure_Recognition/Results/Fuzzy_Entropy_All_Classes.png" alt="Fuzzy Entropy — All-Class Observations — Epileptic Seizure Recognition" loading="lazy" decoding="async" class="zoomable-fig w-full h-auto max-h-[430px] object-contain mx-auto rounded-lg bg-white p-2" onclick="openLightbox(this)" />
+            <figcaption class="text-xs font-mono text-slate-300 mt-3 text-center">Fuzzy Entropy — All-Class Observations</figcaption>
+          </figure>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-3 mt-6 pt-5 border-t border-slate-400/10">
+          <a href="https://github.com/mr-hmxa/EEG-Entropy-Analysis/blob/main/Datasets/Epileptic_Seizure_Recognition/Results/Epileptic_Seizure_Recognition_Statistics.xlsx?raw=1" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-base-900 hover:bg-base-750 text-slate-200 border border-slate-400/20 text-xs font-medium transition"><i class="fa-solid fa-file-excel text-emerald-400"></i> Download Statistical Workbook</a>
+          <a href="https://github.com/mr-hmxa/EEG-Entropy-Analysis/tree/main/Datasets/Epileptic_Seizure_Recognition/Results" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-base-900 hover:bg-base-750 text-slate-200 border border-slate-400/20 text-xs font-medium transition"><i class="fa-brands fa-github text-sky-400"></i> Dataset Results on GitHub</a>
+        </div>
+      </article>
+      <article class="editorial-card rounded-2xl p-6 sm:p-8">
+        <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3 mb-5">
+          <div>
+            <h3 class="text-xl sm:text-2xl font-bold text-slate-50">Original Bonn EEG Dataset</h3>
+            <p class="text-xs font-mono text-slate-400 mt-2">5 recording conditions · 100 recordings per set · 500 recordings overall</p>
+          </div>
+          <span class="px-2.5 py-1 rounded-full bg-sky-400/10 border border-sky-400/20 text-sky-300 font-mono text-[10px] whitespace-nowrap">Repository Results</span>
+        </div>
+        <div class="overflow-x-auto rounded-xl border border-slate-400/15">
+          <table class="w-full min-w-[650px] text-xs sm:text-sm text-left">
+            <thead class="bg-base-900"><tr><th class="px-3 py-3 text-slate-300 font-semibold">EEG Condition</th><th class="px-3 py-3 text-sky-300 font-semibold">Sample Entropy · Mean ± SD</th><th class="px-3 py-3 text-amber-300 font-semibold">Fuzzy Entropy · Mean ± SD</th></tr></thead>
+            <tbody><tr class="border-t border-slate-400/10"><td class="px-3 py-2.5 text-slate-200">Healthy — Eyes Open</td><td class="px-3 py-2.5 text-slate-300 font-mono whitespace-nowrap">0.85518 ± 0.10692</td><td class="px-3 py-2.5 text-slate-300 font-mono whitespace-nowrap">0.45141 ± 0.04559</td></tr><tr class="border-t border-slate-400/10"><td class="px-3 py-2.5 text-slate-200">Healthy — Eyes Closed</td><td class="px-3 py-2.5 text-slate-300 font-mono whitespace-nowrap">0.77565 ± 0.08263</td><td class="px-3 py-2.5 text-slate-300 font-mono whitespace-nowrap">0.45196 ± 0.02821</td></tr><tr class="border-t border-slate-400/10"><td class="px-3 py-2.5 text-slate-200">Seizure-Free — Opposite Zone</td><td class="px-3 py-2.5 text-slate-300 font-mono whitespace-nowrap">0.58622 ± 0.08743</td><td class="px-3 py-2.5 text-slate-300 font-mono whitespace-nowrap">0.27910 ± 0.05543</td></tr><tr class="border-t border-slate-400/10"><td class="px-3 py-2.5 text-slate-200">Seizure-Free — Epileptogenic Zone</td><td class="px-3 py-2.5 text-slate-300 font-mono whitespace-nowrap">0.53953 ± 0.13663</td><td class="px-3 py-2.5 text-slate-300 font-mono whitespace-nowrap">0.26389 ± 0.07957</td></tr><tr class="border-t border-slate-400/10"><td class="px-3 py-2.5 text-slate-200">Seizure Activity</td><td class="px-3 py-2.5 text-slate-300 font-mono whitespace-nowrap">0.48225 ± 0.12803</td><td class="px-3 py-2.5 text-slate-300 font-mono whitespace-nowrap">0.28039 ± 0.07229</td></tr></tbody>
+          </table>
+        </div>
+        <p class="text-xs text-slate-400 leading-relaxed mt-3">The original Bonn analysis covers healthy eyes-open / eyes-closed recordings, seizure-free recordings from two regions, and seizure activity.</p>
+        
+        <div class="mt-6">
+          <h4 class="font-mono text-[11px] uppercase tracking-[0.16em] text-sky-300 mb-3">Sample Entropy Visualizations</h4>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <figure class="bg-base-900 border border-slate-400/15 rounded-xl p-3 sm:p-4">
+            <img src="https://raw.githubusercontent.com/mr-hmxa/EEG-Entropy-Analysis/main/Datasets/Bonn_EEG_Dataset_Analysis/Results/SampleEntropy_Sorted_Comparison.png" alt="Sample Entropy — Sorted Comparison — Bonn EEG Dataset Analysis" loading="lazy" decoding="async" class="zoomable-fig w-full h-auto max-h-[430px] object-contain mx-auto rounded-lg bg-white p-2" onclick="openLightbox(this)" />
+            <figcaption class="text-xs font-mono text-slate-300 mt-3 text-center">Sample Entropy — Sorted Comparison</figcaption>
+          </figure>
+          <figure class="bg-base-900 border border-slate-400/15 rounded-xl p-3 sm:p-4">
+            <img src="https://raw.githubusercontent.com/mr-hmxa/EEG-Entropy-Analysis/main/Datasets/Bonn_EEG_Dataset_Analysis/Results/SampleEntropy_Boxplot.png" alt="Sample Entropy — Boxplot — Bonn EEG Dataset Analysis" loading="lazy" decoding="async" class="zoomable-fig w-full h-auto max-h-[430px] object-contain mx-auto rounded-lg bg-white p-2" onclick="openLightbox(this)" />
+            <figcaption class="text-xs font-mono text-slate-300 mt-3 text-center">Sample Entropy — Boxplot</figcaption>
+          </figure>
+          <figure class="bg-base-900 border border-slate-400/15 rounded-xl p-3 sm:p-4">
+            <img src="https://raw.githubusercontent.com/mr-hmxa/EEG-Entropy-Analysis/main/Datasets/Bonn_EEG_Dataset_Analysis/Results/SampleEntropy_Distribution.png" alt="Sample Entropy — Distribution — Bonn EEG Dataset Analysis" loading="lazy" decoding="async" class="zoomable-fig w-full h-auto max-h-[430px] object-contain mx-auto rounded-lg bg-white p-2" onclick="openLightbox(this)" />
+            <figcaption class="text-xs font-mono text-slate-300 mt-3 text-center">Sample Entropy — Distribution</figcaption>
+          </figure>
+          <figure class="bg-base-900 border border-slate-400/15 rounded-xl p-3 sm:p-4">
+            <img src="https://raw.githubusercontent.com/mr-hmxa/EEG-Entropy-Analysis/main/Datasets/Bonn_EEG_Dataset_Analysis/Results/SampleEntropy_Mean_SD.png" alt="Sample Entropy — Mean ± SD — Bonn EEG Dataset Analysis" loading="lazy" decoding="async" class="zoomable-fig w-full h-auto max-h-[430px] object-contain mx-auto rounded-lg bg-white p-2" onclick="openLightbox(this)" />
+            <figcaption class="text-xs font-mono text-slate-300 mt-3 text-center">Sample Entropy — Mean ± SD</figcaption>
+          </figure>
+          </div>
+        </div>
+        
+        <div class="mt-6">
+          <h4 class="font-mono text-[11px] uppercase tracking-[0.16em] text-amber-300 mb-3">Fuzzy Entropy Visualizations</h4>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <figure class="bg-base-900 border border-slate-400/15 rounded-xl p-3 sm:p-4">
+            <img src="https://raw.githubusercontent.com/mr-hmxa/EEG-Entropy-Analysis/main/Datasets/Bonn_EEG_Dataset_Analysis/Results/FuzzyEntropy_Sorted_Comparison.png" alt="Fuzzy Entropy — Sorted Comparison — Bonn EEG Dataset Analysis" loading="lazy" decoding="async" class="zoomable-fig w-full h-auto max-h-[430px] object-contain mx-auto rounded-lg bg-white p-2" onclick="openLightbox(this)" />
+            <figcaption class="text-xs font-mono text-slate-300 mt-3 text-center">Fuzzy Entropy — Sorted Comparison</figcaption>
+          </figure>
+          <figure class="bg-base-900 border border-slate-400/15 rounded-xl p-3 sm:p-4">
+            <img src="https://raw.githubusercontent.com/mr-hmxa/EEG-Entropy-Analysis/main/Datasets/Bonn_EEG_Dataset_Analysis/Results/FuzzyEntropy_Boxplot.png" alt="Fuzzy Entropy — Boxplot — Bonn EEG Dataset Analysis" loading="lazy" decoding="async" class="zoomable-fig w-full h-auto max-h-[430px] object-contain mx-auto rounded-lg bg-white p-2" onclick="openLightbox(this)" />
+            <figcaption class="text-xs font-mono text-slate-300 mt-3 text-center">Fuzzy Entropy — Boxplot</figcaption>
+          </figure>
+          <figure class="bg-base-900 border border-slate-400/15 rounded-xl p-3 sm:p-4">
+            <img src="https://raw.githubusercontent.com/mr-hmxa/EEG-Entropy-Analysis/main/Datasets/Bonn_EEG_Dataset_Analysis/Results/FuzzyEntropy_Distribution.png" alt="Fuzzy Entropy — Distribution — Bonn EEG Dataset Analysis" loading="lazy" decoding="async" class="zoomable-fig w-full h-auto max-h-[430px] object-contain mx-auto rounded-lg bg-white p-2" onclick="openLightbox(this)" />
+            <figcaption class="text-xs font-mono text-slate-300 mt-3 text-center">Fuzzy Entropy — Distribution</figcaption>
+          </figure>
+          <figure class="bg-base-900 border border-slate-400/15 rounded-xl p-3 sm:p-4">
+            <img src="https://raw.githubusercontent.com/mr-hmxa/EEG-Entropy-Analysis/main/Datasets/Bonn_EEG_Dataset_Analysis/Results/FuzzyEntropy_Mean_SD.png" alt="Fuzzy Entropy — Mean ± SD — Bonn EEG Dataset Analysis" loading="lazy" decoding="async" class="zoomable-fig w-full h-auto max-h-[430px] object-contain mx-auto rounded-lg bg-white p-2" onclick="openLightbox(this)" />
+            <figcaption class="text-xs font-mono text-slate-300 mt-3 text-center">Fuzzy Entropy — Mean ± SD</figcaption>
+          </figure>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-3 mt-6 pt-5 border-t border-slate-400/10">
+          <a href="https://github.com/mr-hmxa/EEG-Entropy-Analysis/blob/main/Datasets/Bonn_EEG_Dataset_Analysis/Results/Bonn_EEG_Entropy_Statistical_Summary.xlsx?raw=1" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-base-900 hover:bg-base-750 text-slate-200 border border-slate-400/20 text-xs font-medium transition"><i class="fa-solid fa-file-excel text-emerald-400"></i> Download Statistical Workbook</a>
+          <a href="https://github.com/mr-hmxa/EEG-Entropy-Analysis/tree/main/Datasets/Bonn_EEG_Dataset_Analysis/Results" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-base-900 hover:bg-base-750 text-slate-200 border border-slate-400/20 text-xs font-medium transition"><i class="fa-brands fa-github text-sky-400"></i> Dataset Results on GitHub</a>
+        </div>
+      </article>
+      <article class="editorial-card rounded-2xl p-6 sm:p-8">
+        <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3 mb-5">
+          <div>
+            <h3 class="text-xl sm:text-2xl font-bold text-slate-50">Delhi EEG Seizure Stages</h3>
+            <p class="text-xs font-mono text-slate-400 mt-2">Pre-Ictal, Interictal and Ictal · 50 recordings per stage · 150 recordings overall</p>
+          </div>
+          <span class="px-2.5 py-1 rounded-full bg-sky-400/10 border border-sky-400/20 text-sky-300 font-mono text-[10px] whitespace-nowrap">Repository Results</span>
+        </div>
+        <div class="overflow-x-auto rounded-xl border border-slate-400/15">
+          <table class="w-full min-w-[650px] text-xs sm:text-sm text-left">
+            <thead class="bg-base-900"><tr><th class="px-3 py-3 text-slate-300 font-semibold">EEG Condition</th><th class="px-3 py-3 text-sky-300 font-semibold">Sample Entropy · Mean ± SD</th><th class="px-3 py-3 text-amber-300 font-semibold">Fuzzy Entropy · Mean ± SD</th></tr></thead>
+            <tbody><tr class="border-t border-slate-400/10"><td class="px-3 py-2.5 text-slate-200">Pre-Ictal</td><td class="px-3 py-2.5 text-slate-300 font-mono whitespace-nowrap">0.55917 ± 0.12950</td><td class="px-3 py-2.5 text-slate-300 font-mono whitespace-nowrap">0.27851 ± 0.07828</td></tr><tr class="border-t border-slate-400/10"><td class="px-3 py-2.5 text-slate-200">Interictal</td><td class="px-3 py-2.5 text-slate-300 font-mono whitespace-nowrap">0.74456 ± 0.13497</td><td class="px-3 py-2.5 text-slate-300 font-mono whitespace-nowrap">0.35981 ± 0.04504</td></tr><tr class="border-t border-slate-400/10"><td class="px-3 py-2.5 text-slate-200">Ictal</td><td class="px-3 py-2.5 text-slate-300 font-mono whitespace-nowrap">0.45345 ± 0.07699</td><td class="px-3 py-2.5 text-slate-300 font-mono whitespace-nowrap">0.22867 ± 0.02968</td></tr></tbody>
+          </table>
+        </div>
+        <p class="text-xs text-slate-400 leading-relaxed mt-3">The reported statistics are descriptive comparisons. They do not establish statistical significance or seizure-prediction performance.</p>
+        
+        <div class="mt-6">
+          <h4 class="font-mono text-[11px] uppercase tracking-[0.16em] text-sky-300 mb-3">Sample Entropy Visualizations</h4>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <figure class="bg-base-900 border border-slate-400/15 rounded-xl p-3 sm:p-4">
+            <img src="https://raw.githubusercontent.com/mr-hmxa/EEG-Entropy-Analysis/main/Datasets/Delhi_EEG_Seizure_Stages/Results/SampleEntropy_Sorted_Comparison.png" alt="Sample Entropy — Sorted Comparison — Delhi EEG Seizure Stages" loading="lazy" decoding="async" class="zoomable-fig w-full h-auto max-h-[430px] object-contain mx-auto rounded-lg bg-white p-2" onclick="openLightbox(this)" />
+            <figcaption class="text-xs font-mono text-slate-300 mt-3 text-center">Sample Entropy — Sorted Comparison</figcaption>
+          </figure>
+          <figure class="bg-base-900 border border-slate-400/15 rounded-xl p-3 sm:p-4">
+            <img src="https://raw.githubusercontent.com/mr-hmxa/EEG-Entropy-Analysis/main/Datasets/Delhi_EEG_Seizure_Stages/Results/SampleEntropy_Boxplot.png" alt="Sample Entropy — Boxplot — Delhi EEG Seizure Stages" loading="lazy" decoding="async" class="zoomable-fig w-full h-auto max-h-[430px] object-contain mx-auto rounded-lg bg-white p-2" onclick="openLightbox(this)" />
+            <figcaption class="text-xs font-mono text-slate-300 mt-3 text-center">Sample Entropy — Boxplot</figcaption>
+          </figure>
+          <figure class="bg-base-900 border border-slate-400/15 rounded-xl p-3 sm:p-4">
+            <img src="https://raw.githubusercontent.com/mr-hmxa/EEG-Entropy-Analysis/main/Datasets/Delhi_EEG_Seizure_Stages/Results/SampleEntropy_Distribution.png" alt="Sample Entropy — Distribution — Delhi EEG Seizure Stages" loading="lazy" decoding="async" class="zoomable-fig w-full h-auto max-h-[430px] object-contain mx-auto rounded-lg bg-white p-2" onclick="openLightbox(this)" />
+            <figcaption class="text-xs font-mono text-slate-300 mt-3 text-center">Sample Entropy — Distribution</figcaption>
+          </figure>
+          <figure class="bg-base-900 border border-slate-400/15 rounded-xl p-3 sm:p-4">
+            <img src="https://raw.githubusercontent.com/mr-hmxa/EEG-Entropy-Analysis/main/Datasets/Delhi_EEG_Seizure_Stages/Results/SampleEntropy_Mean_SD.png" alt="Sample Entropy — Mean ± SD — Delhi EEG Seizure Stages" loading="lazy" decoding="async" class="zoomable-fig w-full h-auto max-h-[430px] object-contain mx-auto rounded-lg bg-white p-2" onclick="openLightbox(this)" />
+            <figcaption class="text-xs font-mono text-slate-300 mt-3 text-center">Sample Entropy — Mean ± SD</figcaption>
+          </figure>
+          </div>
+        </div>
+        
+        <div class="mt-6">
+          <h4 class="font-mono text-[11px] uppercase tracking-[0.16em] text-amber-300 mb-3">Fuzzy Entropy Visualizations</h4>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <figure class="bg-base-900 border border-slate-400/15 rounded-xl p-3 sm:p-4">
+            <img src="https://raw.githubusercontent.com/mr-hmxa/EEG-Entropy-Analysis/main/Datasets/Delhi_EEG_Seizure_Stages/Results/FuzzyEntropy_Sorted_Comparison.png" alt="Fuzzy Entropy — Sorted Comparison — Delhi EEG Seizure Stages" loading="lazy" decoding="async" class="zoomable-fig w-full h-auto max-h-[430px] object-contain mx-auto rounded-lg bg-white p-2" onclick="openLightbox(this)" />
+            <figcaption class="text-xs font-mono text-slate-300 mt-3 text-center">Fuzzy Entropy — Sorted Comparison</figcaption>
+          </figure>
+          <figure class="bg-base-900 border border-slate-400/15 rounded-xl p-3 sm:p-4">
+            <img src="https://raw.githubusercontent.com/mr-hmxa/EEG-Entropy-Analysis/main/Datasets/Delhi_EEG_Seizure_Stages/Results/FuzzyEntropy_Boxplot.png" alt="Fuzzy Entropy — Boxplot — Delhi EEG Seizure Stages" loading="lazy" decoding="async" class="zoomable-fig w-full h-auto max-h-[430px] object-contain mx-auto rounded-lg bg-white p-2" onclick="openLightbox(this)" />
+            <figcaption class="text-xs font-mono text-slate-300 mt-3 text-center">Fuzzy Entropy — Boxplot</figcaption>
+          </figure>
+          <figure class="bg-base-900 border border-slate-400/15 rounded-xl p-3 sm:p-4">
+            <img src="https://raw.githubusercontent.com/mr-hmxa/EEG-Entropy-Analysis/main/Datasets/Delhi_EEG_Seizure_Stages/Results/FuzzyEntropy_Distribution.png" alt="Fuzzy Entropy — Distribution — Delhi EEG Seizure Stages" loading="lazy" decoding="async" class="zoomable-fig w-full h-auto max-h-[430px] object-contain mx-auto rounded-lg bg-white p-2" onclick="openLightbox(this)" />
+            <figcaption class="text-xs font-mono text-slate-300 mt-3 text-center">Fuzzy Entropy — Distribution</figcaption>
+          </figure>
+          <figure class="bg-base-900 border border-slate-400/15 rounded-xl p-3 sm:p-4">
+            <img src="https://raw.githubusercontent.com/mr-hmxa/EEG-Entropy-Analysis/main/Datasets/Delhi_EEG_Seizure_Stages/Results/FuzzyEntropy_Mean_SD.png" alt="Fuzzy Entropy — Mean ± SD — Delhi EEG Seizure Stages" loading="lazy" decoding="async" class="zoomable-fig w-full h-auto max-h-[430px] object-contain mx-auto rounded-lg bg-white p-2" onclick="openLightbox(this)" />
+            <figcaption class="text-xs font-mono text-slate-300 mt-3 text-center">Fuzzy Entropy — Mean ± SD</figcaption>
+          </figure>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-3 mt-6 pt-5 border-t border-slate-400/10">
+          <a href="https://github.com/mr-hmxa/EEG-Entropy-Analysis/blob/main/Datasets/Delhi_EEG_Seizure_Stages/Results/Delhi_EEG_Entropy_Statistical_Summary.xlsx?raw=1" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-base-900 hover:bg-base-750 text-slate-200 border border-slate-400/20 text-xs font-medium transition"><i class="fa-solid fa-file-excel text-emerald-400"></i> Download Statistical Workbook</a>
+          <a href="https://github.com/mr-hmxa/EEG-Entropy-Analysis/tree/main/Datasets/Delhi_EEG_Seizure_Stages/Results" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-base-900 hover:bg-base-750 text-slate-200 border border-slate-400/20 text-xs font-medium transition"><i class="fa-brands fa-github text-sky-400"></i> Dataset Results on GitHub</a>
+        </div>
+      </article>
+    <div class="editorial-card rounded-2xl p-6 sm:p-8">
+      <h3 class="text-base sm:text-lg font-bold text-slate-50 mb-3">Interpretation and Comparability</h3>
+      <p class="text-slate-300 text-sm font-light leading-relaxed">These values are descriptive summaries of the implementations and datasets documented in the repository. The datasets differ in recording protocols, segment lengths, class definitions, and observation structures. Sample Entropy and Fuzzy Entropy values are not directly interchangeable. In particular, dataset-specific implementation notes describe how the Fuzzy Entropy function scales its tolerance; therefore, numerical values should not be treated as a calibrated cross-dataset benchmark until parameter handling is verified consistently. The results do not establish statistical significance, clinical diagnostic capability, or seizure-prediction performance.</p>
+    </div>
+  </div>
+
+
+      <div class="editorial-card rounded-2xl p-6 sm:p-8">
+        <h2 class="text-lg sm:text-xl font-bold text-slate-50 mb-3"><span class="font-mono text-sky-400 mr-2">07.</span>Research Outputs &amp; Reproducibility</h2>
+        <ul class="list-disc pl-5 space-y-2 text-slate-300 text-sm sm:text-base font-light mb-6">
+          <li>MATLAB implementations for Sample Entropy and Fuzzy Entropy feature extraction.</li>
+          <li>Dataset-specific extraction and results-analysis scripts.</li>
+          <li>A written research abstract and dataset-level documentation.</li>
+          <li>Statistical summary workbooks and high-resolution PNG visualizations.</li>
+          <li>A public GitHub repository containing the organized code, results, figures, and documentation.</li>
+        </ul>
+        <div class="flex flex-wrap gap-3">
+          <a href="https://github.com/mr-hmxa/EEG-Entropy-Analysis" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-sky-400 hover:bg-sky-300 text-base-950 font-semibold text-xs sm:text-sm transition"><i class="fa-brands fa-github"></i> Browse MATLAB Code &amp; Documentation</a>
+          <a href="https://github.com/mr-hmxa/EEG-Entropy-Analysis/tree/main/Datasets" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-base-800 hover:bg-base-750 text-slate-100 border border-slate-400/20 font-medium text-xs sm:text-sm transition"><i class="fa-solid fa-images text-sky-400"></i> Browse Results &amp; Figures</a>
+        </div>
+      </div>
+
+      <div class="editorial-card rounded-2xl p-6 sm:p-8">
+        <h2 class="text-lg sm:text-xl font-bold text-slate-50 mb-3"><span class="font-mono text-sky-400 mr-2">08.</span>Limitations &amp; Further Work</h2>
+        <p class="text-slate-300 text-sm sm:text-base font-light leading-relaxed">This is an exploratory descriptive analysis. It does not establish statistical significance across all datasets, clinical diagnostic performance, standalone seizure prediction, or cross-dataset generalization. Differences in acquisition protocols, segmentation, and recording conditions must be considered when interpreting the results. The Fuzzy Entropy tolerance-scaling implementation should also be verified before treating its cross-dataset values as final. Further work includes inferential statistical testing, entropy-parameter verification, robustness analysis, and cross-dataset evaluation.</p>
+      </div>
+
+      <div class="pt-2">
+        <button onclick="navigateTo('home', 'projects')" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-sky-400 hover:bg-sky-300 text-base-950 font-semibold text-sm transition cursor-pointer"><i class="fa-solid fa-arrow-left"></i> Back to Projects</button>
+      </div>
     </div>
   </section>
 
-  <section id="view-project-3" class="page-view hidden min-h-[75vh] flex items-center justify-center px-5 py-20">
-    <div class="max-w-lg w-full editorial-card rounded-2xl p-8 sm:p-10 text-center">
-      <p class="font-mono text-[11px] uppercase tracking-widest text-sky-400 mb-3">Hyperparameter Optimization for LSTM-Based Traffic Flow Forecasting</p>
-      <h1 class="text-2xl sm:text-3xl font-bold text-slate-50 mb-3">Project Page Under Update</h1>
-      <p class="text-slate-300 text-sm sm:text-base font-light mb-8">This project page will be updated within the next 2 days.</p>
-      <button onclick="navigateTo('home', 'projects')" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-sky-400 hover:bg-sky-300 text-base-950 font-semibold text-sm transition cursor-pointer">
-        <i class="fa-solid fa-arrow-left"></i> Back to Projects
-      </button>
+  <section id="view-project-3" class="page-view hidden pb-24">
+    <div class="bg-subtle-grid border-b border-slate-400/10 py-14 sm:py-20">
+      <div class="max-w-5xl mx-auto px-5 sm:px-8">
+        <button onclick="navigateTo('home', 'projects')" class="inline-flex items-center gap-2 text-xs font-mono text-sky-400 hover:text-sky-300 mb-8 cursor-pointer"><i class="fa-solid fa-arrow-left"></i> Back to Projects</button>
+        <div class="flex flex-wrap items-center gap-3 mb-5">
+          <span class="px-3 py-1 rounded-full bg-amber-500/10 border border-amber-400/30 text-amber-300 font-mono text-xs">Ongoing · Supervisor-Guided Research</span>
+          <span class="font-mono text-xs text-slate-400">Time-Series Forecasting · LSTM · Hyperparameter Optimization</span>
+        </div>
+        <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-slate-50 leading-tight mb-4">Hyperparameter Optimization for LSTM-Based Traffic Flow Forecasting</h1>
+        <p class="text-slate-300 text-base sm:text-lg font-light max-w-3xl">An ongoing research project investigating optimization strategies for an LSTM-based traffic-flow forecasting model, with attention to hyperparameter selection and training-optimizer behavior.</p>
+      </div>
+    </div>
+    <div class="max-w-5xl mx-auto px-5 sm:px-8 pt-12 space-y-8">
+      <div class="editorial-card rounded-2xl p-6 sm:p-8">
+        <h2 class="text-lg sm:text-xl font-bold text-slate-50 mb-3"><span class="font-mono text-sky-400 mr-2">01.</span>Research Overview</h2>
+        <p class="text-slate-300 text-sm sm:text-base font-light leading-relaxed">Traffic flow forecasting is a time-series prediction problem in which historical observations are used to model temporal patterns and estimate future traffic conditions. This supervisor-guided work investigates Long Short-Term Memory (LSTM) networks as the forecasting model and studies how hyperparameter optimization can influence model training and predictive performance.</p>
+      </div>
+      <div class="editorial-card rounded-2xl p-6 sm:p-8">
+        <h2 class="text-lg sm:text-xl font-bold text-slate-50 mb-3"><span class="font-mono text-sky-400 mr-2">02.</span>Research Questions</h2>
+        <ul class="list-disc pl-5 space-y-2 text-slate-300 text-sm sm:text-base font-light">
+          <li>How can hyperparameter selection be organized for an LSTM-based traffic-flow forecasting model?</li>
+          <li>How do different optimization strategies influence the model's training configuration?</li>
+          <li>How does the choice of training optimizer interact with the selected model hyperparameters?</li>
+          <li>Can comparative experiments identify a more effective configuration without compromising evaluation reliability?</li>
+        </ul>
+      </div>
+      <div class="editorial-card rounded-2xl p-6 sm:p-8">
+        <h2 class="text-lg sm:text-xl font-bold text-slate-50 mb-4"><span class="font-mono text-sky-400 mr-2">03.</span>Current Methodological Direction</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div class="bg-base-900 rounded-xl p-5 border border-slate-400/15">
+            <h3 class="text-base font-bold text-slate-50 mb-2">Forecasting Model</h3>
+            <p class="text-sm text-slate-300 font-light leading-relaxed">LSTM is being investigated to learn temporal dependencies in traffic-flow time-series data.</p>
+          </div>
+          <div class="bg-base-900 rounded-xl p-5 border border-slate-400/15">
+            <h3 class="text-base font-bold text-slate-50 mb-2">Hyperparameter Optimization</h3>
+            <p class="text-sm text-slate-300 font-light leading-relaxed">The current research direction includes Hyperband, Particle Swarm Optimization (PSO), and Quantum-behaved Particle Swarm Optimization (QPSO). Two additional optimization algorithms are planned; their names will be added after they are finalized.</p>
+          </div>
+          <div class="bg-base-900 rounded-xl p-5 border border-slate-400/15 md:col-span-2">
+            <h3 class="text-base font-bold text-slate-50 mb-2">Training Optimizers Under Investigation</h3>
+            <p class="text-sm text-slate-300 font-light leading-relaxed">The existing research plan also considers Adaptive Moment Estimation (Adam), Stochastic Gradient Descent with Momentum (SGDM), and Root Mean Square Propagation (RMSProp) as training-optimizer options. These are distinct from the hyperparameter-search strategies.</p>
+          </div>
+        </div>
+      </div>
+      <div class="editorial-card rounded-2xl p-6 sm:p-8">
+        <h2 class="text-lg sm:text-xl font-bold text-slate-50 mb-3"><span class="font-mono text-sky-400 mr-2">04.</span>Evaluation Plan &amp; Current Status</h2>
+        <p class="text-slate-300 text-sm sm:text-base font-light leading-relaxed">The intended evaluation will compare forecasting configurations using suitable prediction metrics and optimization behavior once the experimental setup is finalized. Implementation, algorithm selection, and comparative evaluation are ongoing.</p>
+        <div class="bg-base-900 rounded-xl p-5 border border-amber-400/20 mt-5">
+          <p class="font-mono text-[11px] uppercase tracking-wider text-amber-300 mb-2">Research Status</p>
+          <p class="text-slate-100 text-sm sm:text-base font-medium">Ongoing research. No final forecasting results or performance claims are reported on this page.</p>
+        </div>
+      </div>
+      <div class="pt-2"><button onclick="navigateTo('home', 'projects')" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-sky-400 hover:bg-sky-300 text-base-950 font-semibold text-sm transition cursor-pointer"><i class="fa-solid fa-arrow-left"></i> Back to Projects</button></div>
     </div>
   </section>
 
-  <section id="view-project-4" class="page-view hidden min-h-[75vh] flex items-center justify-center px-5 py-20">
-    <div class="max-w-lg w-full editorial-card rounded-2xl p-8 sm:p-10 text-center">
-      <p class="font-mono text-[11px] uppercase tracking-widest text-sky-400 mb-3">Arduino-Based Optical Communication Systems</p>
-      <h1 class="text-2xl sm:text-3xl font-bold text-slate-50 mb-3">Project Page Under Update</h1>
-      <p class="text-slate-300 text-sm sm:text-base font-light mb-8">This project page will be updated within the next 2 days.</p>
-      <button onclick="navigateTo('home', 'projects')" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-sky-400 hover:bg-sky-300 text-base-950 font-semibold text-sm transition cursor-pointer">
-        <i class="fa-solid fa-arrow-left"></i> Back to Projects
-      </button>
+  <section id="view-project-4" class="page-view hidden pb-24">
+    <div class="bg-subtle-grid border-b border-slate-400/10 py-14 sm:py-20">
+      <div class="max-w-5xl mx-auto px-5 sm:px-8">
+        <button onclick="navigateTo('home', 'projects')" class="inline-flex items-center gap-2 text-xs font-mono text-sky-400 hover:text-sky-300 mb-8 cursor-pointer"><i class="fa-solid fa-arrow-left"></i> Back to Projects</button>
+        <div class="flex flex-wrap items-center gap-3 mb-5">
+          <span class="px-3 py-1 rounded-full bg-sky-400/10 border border-sky-400/25 text-sky-300 font-mono text-xs">Completed · Academic Semester Project</span>
+          <span class="font-mono text-xs text-slate-400">Arduino · Optical Signaling · Sensor Interfacing</span>
+        </div>
+        <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-slate-50 leading-tight mb-4">Arduino-Based Optical Communication Systems</h1>
+        <p class="text-slate-300 text-base sm:text-lg font-light max-w-3xl">A small academic prototype demonstrating text communication between two Arduino boards using light-based signaling, followed by an alternative infrared transmitter–receiver experiment.</p>
+      </div>
+    </div>
+    <div class="max-w-5xl mx-auto px-5 sm:px-8 pt-12 space-y-8">
+      <div class="editorial-card rounded-2xl p-6 sm:p-8">
+        <h2 class="text-lg sm:text-xl font-bold text-slate-50 mb-3"><span class="font-mono text-sky-400 mr-2">01.</span>Project Overview</h2>
+        <p class="text-slate-300 text-sm sm:text-base font-light leading-relaxed">The semester project used two Arduino boards to demonstrate a simple optical communication link. Text was entered through the Arduino IDE Serial Monitor at the transmitter. The transmitting Arduino converted the input into LED blinking patterns, and an LDR at the receiving end detected the incoming light variations. A second Arduino processed the detected signal and displayed the received output.</p>
+      </div>
+      <div class="editorial-card rounded-2xl p-6 sm:p-8">
+        <h2 class="text-lg sm:text-xl font-bold text-slate-50 mb-5"><span class="font-mono text-sky-400 mr-2">02.</span>System Workflow</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="bg-base-900 rounded-xl p-5 border border-slate-400/15">
+            <p class="font-mono text-[10px] uppercase tracking-wider text-sky-400 mb-2">Transmitter</p>
+            <h3 class="text-base font-bold text-slate-50 mb-2">Arduino + LED</h3>
+            <p class="text-sm text-slate-300 font-light leading-relaxed">Text entered through the Serial Monitor is represented through controlled LED light pulses.</p>
+          </div>
+          <div class="bg-base-900 rounded-xl p-5 border border-slate-400/15">
+            <p class="font-mono text-[10px] uppercase tracking-wider text-sky-400 mb-2">Optical Link</p>
+            <h3 class="text-base font-bold text-slate-50 mb-2">Light Signaling</h3>
+            <p class="text-sm text-slate-300 font-light leading-relaxed">Information is conveyed from the transmitting LED to the light-sensitive receiver.</p>
+          </div>
+          <div class="bg-base-900 rounded-xl p-5 border border-slate-400/15">
+            <p class="font-mono text-[10px] uppercase tracking-wider text-sky-400 mb-2">Receiver</p>
+            <h3 class="text-base font-bold text-slate-50 mb-2">LDR + Arduino</h3>
+            <p class="text-sm text-slate-300 font-light leading-relaxed">The LDR detects light changes; the receiving Arduino processes the signal and displays the output.</p>
+          </div>
+        </div>
+      </div>
+      <div class="editorial-card rounded-2xl p-6 sm:p-8">
+        <h2 class="text-lg sm:text-xl font-bold text-slate-50 mb-3"><span class="font-mono text-sky-400 mr-2">03.</span>Infrared Transmitter–Receiver Experiment</h2>
+        <p class="text-slate-300 text-sm sm:text-base font-light leading-relaxed">The visible LED–LDR arrangement was affected by ambient-light interference. To explore an alternative optical link, an IR transmitter and receiver were also tried. This was an experimental alternative intended to address sensitivity to surrounding visible light; no measured comparison of range, data rate, or error performance was recorded.</p>
+      </div>
+      <div class="editorial-card rounded-2xl p-6 sm:p-8">
+        <h2 class="text-lg sm:text-xl font-bold text-slate-50 mb-3"><span class="font-mono text-sky-400 mr-2">04.</span>Engineering Concepts</h2>
+        <div class="flex flex-wrap gap-2">
+          <span class="px-3 py-1.5 rounded-lg bg-base-900 border border-slate-400/15 text-slate-300 text-xs">Arduino Programming</span>
+          <span class="px-3 py-1.5 rounded-lg bg-base-900 border border-slate-400/15 text-slate-300 text-xs">Serial Monitor Input</span>
+          <span class="px-3 py-1.5 rounded-lg bg-base-900 border border-slate-400/15 text-slate-300 text-xs">LED Signaling</span>
+          <span class="px-3 py-1.5 rounded-lg bg-base-900 border border-slate-400/15 text-slate-300 text-xs">LDR Sensing</span>
+          <span class="px-3 py-1.5 rounded-lg bg-base-900 border border-slate-400/15 text-slate-300 text-xs">IR Tx/Rx</span>
+          <span class="px-3 py-1.5 rounded-lg bg-base-900 border border-slate-400/15 text-slate-300 text-xs">Embedded Systems</span>
+        </div>
+      </div>
+      <div class="bg-base-900 rounded-xl p-5 border border-slate-400/15">
+        <p class="font-mono text-[11px] uppercase tracking-wider text-sky-400 mb-2">Scope of Demonstration</p>
+        <p class="text-sm text-slate-300 font-light leading-relaxed">This was an academic prototype. Transmission distance, communication speed, bit-error rate, and a controlled performance comparison between visible-light and IR implementations were not measured; therefore, no quantitative performance claims are made.</p>
+      </div>
+      <div class="pt-2"><button onclick="navigateTo('home', 'projects')" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-sky-400 hover:bg-sky-300 text-base-950 font-semibold text-sm transition cursor-pointer"><i class="fa-solid fa-arrow-left"></i> Back to Projects</button></div>
     </div>
   </section>
 
-  <section id="view-project-5" class="page-view hidden min-h-[75vh] flex items-center justify-center px-5 py-20">
-    <div class="max-w-lg w-full editorial-card rounded-2xl p-8 sm:p-10 text-center">
-      <p class="font-mono text-[11px] uppercase tracking-widest text-sky-400 mb-3">Blind Detection System</p>
-      <h1 class="text-2xl sm:text-3xl font-bold text-slate-50 mb-3">Project Page Under Update</h1>
-      <p class="text-slate-300 text-sm sm:text-base font-light mb-8">This project page will be updated within the next 2 days.</p>
-      <button onclick="navigateTo('home', 'projects')" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-sky-400 hover:bg-sky-300 text-base-950 font-semibold text-sm transition cursor-pointer">
-        <i class="fa-solid fa-arrow-left"></i> Back to Projects
-      </button>
+  <section id="view-project-5" class="page-view hidden pb-24">
+    <div class="bg-subtle-grid border-b border-slate-400/10 py-14 sm:py-20">
+      <div class="max-w-5xl mx-auto px-5 sm:px-8">
+        <button onclick="navigateTo('home', 'projects')" class="inline-flex items-center gap-2 text-xs font-mono text-sky-400 hover:text-sky-300 mb-8 cursor-pointer"><i class="fa-solid fa-arrow-left"></i> Back to Projects</button>
+        <div class="flex flex-wrap items-center gap-3 mb-5">
+          <span class="px-3 py-1 rounded-full bg-sky-400/10 border border-sky-400/25 text-sky-300 font-mono text-xs">Completed · Engineering Prototype</span>
+          <span class="px-3 py-1 rounded-full bg-amber-500/10 border border-amber-400/25 text-amber-300 font-mono text-xs">University Expo Presentation · Hult Prize Shortlisted</span>
+        </div>
+        <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-slate-50 leading-tight mb-4">Blind Detection System: Ultrasonic Assistive Glove Prototype</h1>
+        <p class="text-slate-300 text-base sm:text-lg font-light max-w-3xl">A battery-powered, glove-style obstacle-alert prototype developed as an academic assistive-technology concept for people with visual impairments.</p>
+      </div>
+    </div>
+    <div class="max-w-5xl mx-auto px-5 sm:px-8 pt-12 space-y-8">
+      <div class="editorial-card rounded-2xl p-6 sm:p-8">
+        <h2 class="text-lg sm:text-xl font-bold text-slate-50 mb-3"><span class="font-mono text-sky-400 mr-2">01.</span>Project Overview</h2>
+        <p class="text-slate-300 text-sm sm:text-base font-light leading-relaxed">This university prototype was designed to provide a simple alert when an obstacle was detected near the wearer. An ultrasonic sensor was interfaced with a programmed circuit and assembled in a glove-style form. The prototype was powered by a battery and used both an LED indicator and a buzzer to communicate obstacle detection.</p>
+      </div>
+      <div class="editorial-card rounded-2xl p-6 sm:p-8">
+        <h2 class="text-lg sm:text-xl font-bold text-slate-50 mb-5"><span class="font-mono text-sky-400 mr-2">02.</span>Operating Principle</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="bg-base-900 rounded-xl p-5 border border-slate-400/15">
+            <p class="font-mono text-[10px] uppercase tracking-wider text-sky-400 mb-2">01 · Sensing</p>
+            <h3 class="text-base font-bold text-slate-50 mb-2">Ultrasonic Sensor</h3>
+            <p class="text-sm text-slate-300 font-light leading-relaxed">The sensor monitors the area in front of the wearer for nearby obstacles within its configured detection range.</p>
+          </div>
+          <div class="bg-base-900 rounded-xl p-5 border border-slate-400/15">
+            <p class="font-mono text-[10px] uppercase tracking-wider text-sky-400 mb-2">02 · Processing</p>
+            <h3 class="text-base font-bold text-slate-50 mb-2">Programmed Circuit</h3>
+            <p class="text-sm text-slate-300 font-light leading-relaxed">When an object enters the detection range, the programmed circuit activates the alert outputs.</p>
+          </div>
+          <div class="bg-base-900 rounded-xl p-5 border border-slate-400/15">
+            <p class="font-mono text-[10px] uppercase tracking-wider text-sky-400 mb-2">03 · Alert</p>
+            <h3 class="text-base font-bold text-slate-50 mb-2">LED + Buzzer</h3>
+            <p class="text-sm text-slate-300 font-light leading-relaxed">The LED blinks and the buzzer sounds to notify the wearer of the detected obstacle.</p>
+          </div>
+        </div>
+      </div>
+      <div class="editorial-card rounded-2xl p-6 sm:p-8">
+        <h2 class="text-lg sm:text-xl font-bold text-slate-50 mb-3"><span class="font-mono text-sky-400 mr-2">03.</span>Prototype Implementation</h2>
+        <p class="text-slate-300 text-sm sm:text-base font-light leading-relaxed">The sensor, alert outputs, and battery supply were assembled as a wearable glove-style demonstration. The project introduced practical experience with ultrasonic sensing, embedded programming, component interfacing, and translating a basic assistive concept into a working electronics prototype.</p>
+      </div>
+      <div class="editorial-card rounded-2xl p-6 sm:p-8">
+        <h2 class="text-lg sm:text-xl font-bold text-slate-50 mb-3"><span class="font-mono text-sky-400 mr-2">04.</span>Project Expo &amp; Recognition</h2>
+        <p class="text-slate-300 text-sm sm:text-base font-light leading-relaxed">The Blind Detection System was presented at a university project expo and was shortlisted for the Hult Prize Business Expo. The Hult Prize certificate associated with this recognition relates to this project.</p>
+      </div>
+      <div class="bg-base-900 rounded-xl p-5 border border-slate-400/15">
+        <p class="font-mono text-[11px] uppercase tracking-wider text-sky-400 mb-2">Prototype Scope</p>
+        <p class="text-sm text-slate-300 font-light leading-relaxed">This project was an academic prototype and demonstration, not a clinically validated or field-tested assistive device. No measured detection accuracy, sensing range, response time, or user-testing results are claimed.</p>
+      </div>
+      <div class="pt-2"><button onclick="navigateTo('home', 'projects')" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-sky-400 hover:bg-sky-300 text-base-950 font-semibold text-sm transition cursor-pointer"><i class="fa-solid fa-arrow-left"></i> Back to Projects</button></div>
     </div>
   </section>
 
@@ -1072,58 +1633,45 @@
       wrapper.insertBefore(notice, wrapper.firstChild);
     }
 
-    // Subtle ambient neural node-link canvas behind Hero
+    // Hero: live EEG traces with a spike-and-wave burst sweeping through
+    function themeRGB(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim().split(/\s+/).join(','); }
     function initHeroCanvas() {
       const canvas = document.getElementById('hero-canvas');
       if (!canvas) return;
       const ctx = canvas.getContext('2d');
-      let width, height, nodes;
-
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let w, h, t = 0, c1, c2, c3;
+      function colors() { c1 = themeRGB('--g1'); c2 = themeRGB('--g2'); c3 = themeRGB('--g3'); }
       function resize() {
-        width = canvas.width = canvas.offsetWidth;
-        height = canvas.height = canvas.offsetHeight;
-        const count = Math.min(48, Math.floor((width * height) / 18000));
-        nodes = Array.from({ length: count }, () => ({
-          x: Math.random() * width,
-          y: Math.random() * height,
-          vx: (Math.random() - 0.5) * 0.35,
-          vy: (Math.random() - 0.5) * 0.35,
-          r: Math.random() * 1.5 + 0.8
-        }));
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = canvas.offsetWidth; h = canvas.offsetHeight;
+        canvas.width = w * dpr; canvas.height = h * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       }
-
+      function y(x, ch) {
+        const bx = ((t * 90) % (w + 500)) - 250;
+        const env = Math.exp(-Math.pow(x - bx, 2) / (2 * 140 * 140));
+        const base = Math.sin(x * 0.012 + t * 1.1 + ch) * 7 + Math.sin(x * 0.031 - t * 1.7 + ch * 2) * 4 + Math.sin(x * 0.07 + t * 2.3 + ch) * 2.2;
+        const spike = -Math.pow(Math.abs(Math.sin(x * 0.05 - t * 3 + ch * 0.4)), 14) * 46 * env;
+        return base * (1 + 2.2 * env) + spike;
+      }
       function draw() {
-        ctx.clearRect(0, 0, width, height);
-        for (let i = 0; i < nodes.length; i++) {
-          const n = nodes[i];
-          n.x += n.vx;
-          n.y += n.vy;
-          if (n.x < 0 || n.x > width) n.vx *= -1;
-          if (n.y < 0 || n.y > height) n.vy *= -1;
-
+        ctx.clearRect(0, 0, w, h);
+        for (let ch = 0; ch < 4; ch++) {
+          const base = h * (0.42 + ch * 0.12);
+          const g = ctx.createLinearGradient(0, 0, w, 0);
+          g.addColorStop(0, `rgba(${c1},0)`); g.addColorStop(0.25, `rgba(${c1},${0.9 - ch * 0.15})`);
+          g.addColorStop(0.6, `rgba(${c2},${0.9 - ch * 0.15})`); g.addColorStop(1, `rgba(${c3},0)`);
           ctx.beginPath();
-          ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
-          ctx.fillStyle = 'rgba(56, 189, 248, 0.55)';
-          ctx.fill();
-
-          for (let j = i + 1; j < nodes.length; j++) {
-            const m = nodes[j];
-            const dist = Math.hypot(n.x - m.x, n.y - m.y);
-            if (dist < 130) {
-              ctx.beginPath();
-              ctx.moveTo(n.x, n.y);
-              ctx.lineTo(m.x, m.y);
-              ctx.strokeStyle = `rgba(96, 165, 250, ${0.14 * (1 - dist / 130)})`;
-              ctx.lineWidth = 0.8;
-              ctx.stroke();
-            }
-          }
+          for (let x = 0; x <= w; x += 3) { const yy = base + y(x, ch); x === 0 ? ctx.moveTo(x, yy) : ctx.lineTo(x, yy); }
+          ctx.strokeStyle = g; ctx.lineWidth = ch === 0 ? 2.2 : 1.4; ctx.lineJoin = 'round'; ctx.stroke();
         }
-        requestAnimationFrame(draw);
+        t += 0.012;
+        if (!reduce) requestAnimationFrame(draw);
       }
-
-      resize();
-      window.addEventListener('resize', resize);
+      colors(); resize();
+      window.addEventListener('resize', () => { resize(); if (reduce) draw(); });
+      window.addEventListener('themechange', colors);
       draw();
     }
 
