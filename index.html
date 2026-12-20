@@ -708,271 +708,398 @@
   <!-- VIEW 1: PROJECT 1 — TRANSFORMER-BASED EEG SEIZURE DETECTION           -->
   <!-- ===================================================================== -->
   <section id="view-project-1" class="page-view hidden pb-24">
-    <div class="bg-subtle-grid border-b border-slate-400/10 py-14 sm:py-20">
-      <div class="max-w-5xl mx-auto px-5 sm:px-8">
-        <button onclick="navigateTo('home', 'projects')" class="inline-flex items-center gap-2 text-xs font-mono text-sky-400 hover:text-sky-300 mb-8 cursor-pointer">
-          <i class="fa-solid fa-arrow-left"></i> Back to Projects
-        </button>
+  <!-- Project 1 header -->
+  <div class="bg-subtle-grid border-b border-slate-400/10 py-14 sm:py-20">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8">
+      <button onclick="navigateTo('home', 'projects')" class="inline-flex items-center gap-2 text-xs font-mono text-sky-400 hover:text-sky-300 mb-8 cursor-pointer">
+        <i class="fa-solid fa-arrow-left"></i> Back to Projects
+      </button>
 
-        <div class="flex flex-wrap items-center gap-3 mb-5">
-          <span class="px-3 py-1 rounded-full bg-amber-500/10 border border-amber-400/30 text-amber-300 font-mono text-xs">
-            Submitted — Not Yet Published or Accepted
-          </span>
-          <span class="font-mono text-xs text-slate-400">Oct 2025 – Nov 2026</span>
-        </div>
+      <div class="flex flex-wrap items-center gap-3 mb-5">
+        <span class="px-3 py-1 rounded-full bg-amber-500/10 border border-amber-400/30 text-amber-300 font-mono text-xs">Manuscript Submitted · Not Yet Published or Accepted</span>
+        <span class="font-mono text-xs text-slate-400">Project timeline: Oct 2025 – Nov 2026</span>
+        <span class="font-mono text-xs text-slate-400">Manuscript submitted: 05 Nov 2026</span>
+      </div>
 
-        <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-slate-50 leading-tight mb-4">
-          Transformer-Based EEG Seizure Detection
-        </h1>
-        <p class="text-slate-300 text-base sm:text-lg font-light max-w-3xl mb-7">
-          Manuscript: <em class="text-slate-100">A Comparative Analysis of Optimized Deep Learning Transformer Models for Epileptic Seizure Detection using EEG Signals.</em> · Journal of Intelligent &amp; Fuzzy Systems.
-        </p>
+      <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-slate-50 leading-tight mb-4">Transformer-Based EEG Seizure Detection</h1>
+      <p class="text-slate-300 text-base sm:text-lg font-light max-w-3xl mb-5">A comparative research study of Transformer-based binary EEG classification, investigating how four hyperparameter-optimization strategies influence model configurations and evaluation performance.</p>
+      <p class="text-sm sm:text-base text-slate-400 font-light max-w-3xl mb-7">Manuscript: <em class="text-slate-200">A Comparative Analysis of Optimized Deep Learning Transformer Models for Epileptic Seizure Detection using EEG Signals</em> · <em>Journal of Intelligent &amp; Fuzzy Systems</em></p>
 
-        <div class="flex flex-wrap items-center gap-4">
-          <a href="https://github.com/mr-hmxa/eeg-transformer-optimization" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-sky-400 hover:bg-sky-300 text-base-950 font-semibold text-xs sm:text-sm transition">
-            <i class="fa-brands fa-github"></i> GitHub Repository
-          </a>
-        </div>
+      <div class="flex flex-wrap items-center gap-3">
+        <a href="https://github.com/mr-hmxa/eeg-transformer-optimization" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-sky-400 hover:bg-sky-300 text-base-950 font-semibold text-xs sm:text-sm transition"><i class="fa-brands fa-github"></i> GitHub Repository</a>
+        <a href="https://www.ukbonn.de/epileptologie/arbeitsgruppen/ag-lehnertz-neurophysik/downloads/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-base-800 hover:bg-base-750 text-slate-100 border border-slate-400/20 font-medium text-xs sm:text-sm transition"><i class="fa-solid fa-database text-sky-400"></i> Bonn EEG Dataset</a>
       </div>
     </div>
+  </div>
 
-    <div class="max-w-5xl mx-auto px-5 sm:px-8 pt-12 space-y-8">
+  <div class="max-w-5xl mx-auto px-5 sm:px-8 pt-12 space-y-8">
 
-      <!-- 1. Abstract -->
-      <div class="editorial-card rounded-2xl p-6 sm:p-8">
-        <h2 class="text-lg sm:text-xl font-bold text-slate-50 mb-3"><span class="font-mono text-sky-400 mr-2">01.</span>Abstract</h2>
-        <p class="text-slate-300 text-sm sm:text-base font-light leading-relaxed">
-          Detection of early symptoms of epileptic seizure is of utmost significance in timely diagnosis and effective treatment. Traditional treatment procedures based on manual features extractions often exhibit deteriorated performance on Electro-Encephalogram (EEG) data due to random variations in the data. The integration of EEG signals with deep learning-based Transformer model is one of the effective approaches for early epileptic seizure detection due to its parallel learning capability, capturing signals variations and complexity. The deep learning models rely on well-tuned hyperparameters combinations for training to achieve optimal performance and maximize classification accuracy. To address these challenges, this study proposes EEG-based epileptic seizure detection framework using deep learning Transformer with its hyperparameters optimized and tuned by four different algorithms: Hyperband Optimization (HBO), Bayesian-optimized HBO (BOHB), Particle Swarm Optimization (PSO), and Adaptive PSO (APSO). The Bonn University EEG dataset is used to train the models and performance is evaluated on unseen test data using multiple evaluation metrics: Mean Square Error (MSE), Absolute Error (AE), Root Mean Square Error (RMSE), Cross Entropy Loss, and R² score. Overall, the EEG-based seizures detection framework using Transformer architecture with BOHB optimization algorithm provided superior and more stable performance compared to the rest of the models.
-        </p>
+    <!-- Research snapshot -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+      <div class="editorial-card rounded-2xl p-5"><div class="text-2xl sm:text-3xl font-bold text-slate-50">200</div><div class="text-xs text-sky-300 mt-1">EEG recordings</div><div class="text-[11px] text-slate-400 mt-1">100 healthy · 100 ictal</div></div>
+      <div class="editorial-card rounded-2xl p-5"><div class="text-2xl sm:text-3xl font-bold text-slate-50">1,041</div><div class="text-xs text-sky-300 mt-1">Samples per input</div><div class="text-[11px] text-slate-400 mt-1">≈ 6 seconds at 173.61 Hz</div></div>
+      <div class="editorial-card rounded-2xl p-5"><div class="text-2xl sm:text-3xl font-bold text-slate-50">4</div><div class="text-xs text-sky-300 mt-1">Optimization methods</div><div class="text-[11px] text-slate-400 mt-1">Hyperband · BOHB · PSO · APSO</div></div>
+      <div class="editorial-card rounded-2xl p-5"><div class="text-2xl sm:text-3xl font-bold text-slate-50">100%</div><div class="text-xs text-sky-300 mt-1">Reported test accuracy</div><div class="text-[11px] text-slate-400 mt-1">Each of the four models</div></div>
+    </div>
+
+    <!-- 01. Abstract -->
+    <article class="editorial-card rounded-2xl p-6 sm:p-8 space-y-4">
+      <div>
+        <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-sky-400 mb-2">01 / Abstract</p>
+        <h2 class="text-lg sm:text-xl font-bold text-slate-50 mb-3">Comparative optimization of Transformer models for EEG-based seizure detection.</h2>
+        <p class="text-slate-300 text-sm sm:text-base font-light leading-relaxed">Early detection of epileptic seizures is important for timely diagnosis and effective treatment. Traditional approaches that rely on manual feature extraction can be challenged by the variability and non-stationary nature of electroencephalogram (EEG) signals. Deep learning-based Transformer models offer a way to learn representations from complex EEG sequences and capture their temporal relationships. However, model performance depends on selecting suitable hyperparameter configurations, and different optimization algorithms can produce different search behavior and results. To investigate this, this study develops an EEG-based epileptic seizure-detection framework using a deep learning Transformer whose hyperparameters are optimized using four algorithms: Hyperband Optimization (HBO), Bayesian Optimization with Hyperband (BOHB), Particle Swarm Optimization (PSO), and Adaptive Particle Swarm Optimization (APSO). These methods combine resource-allocation-based hyperparameter search with population-based optimization to enable a comparative evaluation of their performance. The Bonn University EEG dataset is used to train the models, and performance is evaluated on unseen test data using Mean Squared Error (MSE), Absolute Error (AE), Root Mean Squared Error (RMSE), cross-entropy loss, and R² score. All four optimized models achieved promising testing accuracy. Overall, the Transformer framework optimized with BOHB provided the most favorable and stable metric profile among the compared approaches, demonstrating the value of Bayesian-guided search combined with Hyperband-based resource allocation for this EEG classification task.</p>
       </div>
-
-      <!-- 2. Research Problem & Objectives -->
-      <div class="editorial-card rounded-2xl p-6 sm:p-8">
-        <h2 class="text-lg sm:text-xl font-bold text-slate-50 mb-3"><span class="font-mono text-sky-400 mr-2">02.</span>Research Problem &amp; Objectives</h2>
-        <ul class="list-disc pl-5 space-y-2 text-slate-300 text-sm sm:text-base font-light">
-          <li>Develop a Transformer-based deep learning framework for automated epileptic seizure detection from non-stationary EEG signals.</li>
-          <li>Conduct a comparative analysis of classic swarm optimization (PSO, APSO) and modern deep-learning hyperparameter optimization (HBO, BOHB).</li>
-          <li>Evaluate classification and error metrics (MSE, RMSE, AE, R², Cross-Entropy Loss, Confusion Matrix) on unseen test data.</li>
-        </ul>
-      </div>
-
-      <!-- 3 & 4 -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div class="editorial-card rounded-2xl p-6 sm:p-7">
-          <h2 class="text-lg font-bold text-slate-50 mb-3"><span class="font-mono text-sky-400 mr-2">03.</span>EEG Dataset &amp; Signal Preparation</h2>
-          <p class="text-slate-300 text-sm font-light leading-relaxed">
-            Bonn University EEG Dataset (Andrzejak et al., 2001): Subsets A (healthy, eyes open) and E (seizure/ictal), 100 recordings each at 173.61 Hz. The first 1041 samples (≈ 6 seconds) are extracted per recording, with an 80:20 train-test split (160 training, 40 unseen test).
-          </p>
-        </div>
-        <div class="editorial-card rounded-2xl p-6 sm:p-7">
-          <h2 class="text-lg font-bold text-slate-50 mb-3"><span class="font-mono text-sky-400 mr-2">04.</span>Data Preprocessing</h2>
-          <p class="text-slate-300 text-sm font-light leading-relaxed">
-            Signal truncation to 1041 samples, binary label assignment (0 = Healthy, 1 = Seizure), random shuffling, sequence reshaping, and categorization prior to Transformer training.
-          </p>
+      <div class="pt-4 border-t border-slate-400/10">
+        <p class="font-mono text-[10px] uppercase tracking-wider text-sky-300 mb-3">Keywords</p>
+        <div class="flex flex-wrap gap-2">
+          <span class="px-3 py-1.5 rounded-lg bg-base-900 border border-slate-400/15 text-slate-300 text-xs">Epileptic Seizure Detection</span>
+          <span class="px-3 py-1.5 rounded-lg bg-base-900 border border-slate-400/15 text-slate-300 text-xs">Transformer Model</span>
+          <span class="px-3 py-1.5 rounded-lg bg-base-900 border border-slate-400/15 text-slate-300 text-xs">Hyperparameter Tuning</span>
+          <span class="px-3 py-1.5 rounded-lg bg-base-900 border border-slate-400/15 text-slate-300 text-xs">Optimization Algorithms</span>
+          <span class="px-3 py-1.5 rounded-lg bg-base-900 border border-slate-400/15 text-slate-300 text-xs">BOHB</span>
+          <span class="px-3 py-1.5 rounded-lg bg-base-900 border border-slate-400/15 text-slate-300 text-xs">Hyperband</span>
+          <span class="px-3 py-1.5 rounded-lg bg-base-900 border border-slate-400/15 text-slate-300 text-xs">APSO</span>
+          <span class="px-3 py-1.5 rounded-lg bg-base-900 border border-slate-400/15 text-slate-300 text-xs">PSO</span>
         </div>
       </div>
+    </article>
 
-      <!-- 5. Transformer Architecture -->
-      <div class="editorial-card rounded-2xl p-6 sm:p-8 space-y-5">
-        <h2 class="text-lg sm:text-xl font-bold text-slate-50"><span class="font-mono text-sky-400 mr-2">05.</span>Transformer Architecture</h2>
-        <p class="text-slate-300 text-sm sm:text-base font-light">Click any figure below to inspect it in full resolution.</p>
-        <figure class="bg-base-900 border border-slate-400/15 rounded-xl p-4">
-          <img src="https://raw.githubusercontent.com/mr-hmxa/eeg-transformer-optimization/main/documentation/flowcharts/Transformer_Flowchart.png" alt="Figure 1: Transformer Architecture" class="zoomable-fig w-full max-h-[520px] object-contain mx-auto rounded-lg bg-white/95 p-2" onclick="openLightbox(this)" />
-          <figcaption class="text-xs font-mono text-slate-400 mt-3 text-center">Figure 1: Standard Transformer Architecture</figcaption>
-        </figure>
+    <!-- 02. Introduction and literature context -->
+    <article class="editorial-card rounded-2xl p-6 sm:p-8 space-y-5">
+      <div>
+        <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-sky-400 mb-2">02 / Introduction &amp; Research Context</p>
+        <h2 class="text-lg sm:text-xl font-bold text-slate-50 mb-3">Why EEG-based automated seizure detection?</h2>
+        <p class="text-slate-300 text-sm sm:text-base font-light leading-relaxed">Epilepsy is a neurological disorder characterized by recurrent seizures. Electroencephalography provides a way to record brain electrical activity continuously and is widely used in the assessment of epileptic activity. However, EEG signals are complex and non-stationary, making manual inspection time-consuming and challenging. Deep learning methods have therefore attracted attention because they can learn useful signal representations directly from data, reducing dependence on handcrafted feature extraction. Transformer architectures are of interest because their attention mechanisms can model relationships across positions in a sequence.</p>
       </div>
-
-      <!-- 6. Proposed Methodology -->
-      <div class="editorial-card rounded-2xl p-6 sm:p-8 space-y-5">
-        <h2 class="text-lg sm:text-xl font-bold text-slate-50"><span class="font-mono text-sky-400 mr-2">06.</span>Proposed Methodology</h2>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-          <figure class="bg-base-900 border border-slate-400/15 rounded-xl p-4">
-            <img src="https://raw.githubusercontent.com/mr-hmxa/eeg-transformer-optimization/main/documentation/flowcharts/Hyperband_Flowchart.png" alt="Figure 2: Hyperband Architecture Flowchart" class="zoomable-fig w-full h-60 object-contain mx-auto rounded-lg bg-white/95 p-2" onclick="openLightbox(this)" onerror="handleFigError(this, 'assets/figures/fig02-hyperband-architecture-flowchart.jpg')" />
-            <figcaption class="text-xs font-mono text-slate-400 mt-3 text-center">Figure 2: Hyperband (HBO) Architecture Flowchart</figcaption>
-          </figure>
-          <figure class="bg-base-900 border border-slate-400/15 rounded-xl p-4">
-            <img src="https://raw.githubusercontent.com/mr-hmxa/eeg-transformer-optimization/main/documentation/flowcharts/BOHB_Flowchart.png" alt="Figure 3: BOHB Architecture Flowchart" class="zoomable-fig w-full h-60 object-contain mx-auto rounded-lg bg-white/95 p-2" onclick="openLightbox(this)" onerror="handleFigError(this, 'assets/figures/fig03-bohb-architecture-flowchart.jpg')" />
-            <figcaption class="text-xs font-mono text-slate-400 mt-3 text-center">Figure 3: BOHB Architecture Flowchart</figcaption>
-          </figure>
-          <figure class="bg-base-900 border border-slate-400/15 rounded-xl p-4">
-            <img src="https://raw.githubusercontent.com/mr-hmxa/eeg-transformer-optimization/main/documentation/flowcharts/PSO_Flowchart.png" alt="Figure 4: PSO Architecture Flowchart" class="zoomable-fig w-full h-60 object-contain mx-auto rounded-lg bg-white/95 p-2" onclick="openLightbox(this)" onerror="handleFigError(this, 'assets/figures/fig04-pso-architecture-flowchart.jpg')" />
-            <figcaption class="text-xs font-mono text-slate-400 mt-3 text-center">Figure 4: PSO Architecture Flowchart</figcaption>
-          </figure>
-          <figure class="bg-base-900 border border-slate-400/15 rounded-xl p-4">
-            <img src="https://raw.githubusercontent.com/mr-hmxa/eeg-transformer-optimization/main/documentation/flowcharts/APSO_Flowchart.png" alt="Figure 5: APSO Architecture Flowchart" class="zoomable-fig w-full h-60 object-contain mx-auto rounded-lg bg-white/95 p-2" onclick="openLightbox(this)" onerror="handleFigError(this, 'assets/figures/fig05-apso-architecture-flowchart.jpg')" />
-            <figcaption class="text-xs font-mono text-slate-400 mt-3 text-center">Figure 5: APSO Architecture Flowchart</figcaption>
-          </figure>
+      <div>
+        <h3 class="text-base font-bold text-slate-50 mb-3">Related research directions</h3>
+        <div class="space-y-3">
+          <div class="bg-base-900 rounded-xl p-5 border border-slate-400/10">
+            <p class="font-mono text-[10px] uppercase tracking-wider text-sky-300 mb-2">Huang et al. · [28]</p>
+            <p class="text-sm text-slate-300 font-light leading-relaxed">A multi-view temporal-fusion framework combined temporal, spectral and spatial EEG representations using LSTM and Transformer-based attention, with clustering optimization to improve prediction robustness. The paper notes that combining multiple feature views and processing components can increase architectural complexity.</p>
+          </div>
+          <div class="bg-base-900 rounded-xl p-5 border border-slate-400/10">
+            <p class="font-mono text-[10px] uppercase tracking-wider text-sky-300 mb-2">Keutayeva &amp; Abibullaev · [29]</p>
+            <p class="text-sm text-slate-300 font-light leading-relaxed">Their survey of Transformer-based EEG brain-computer-interface models discussed limited EEG data, data augmentation, transfer learning and attention mechanisms. It also highlighted challenges associated with computational requirements and generalization across subjects and tasks.</p>
+          </div>
+          <div class="bg-base-900 rounded-xl p-5 border border-slate-400/10">
+            <p class="font-mono text-[10px] uppercase tracking-wider text-sky-300 mb-2">Saraswathi et al. · [30]</p>
+            <p class="text-sm text-slate-300 font-light leading-relaxed">They presented an EEG seizure-detection framework combining Adaptive Modal Extended Kalman Filter preprocessing, an attentive convolutional recurrent neural network and Birds of Prey-Based Optimization for weight optimization, reporting 99.2% accuracy. The manuscript identifies the relatively complex architecture as a possible computational consideration.</p>
+          </div>
         </div>
       </div>
+      <div class="bg-base-900 rounded-xl p-5 border border-sky-400/20">
+        <p class="font-mono text-[10px] uppercase tracking-wider text-sky-300 mb-2">Research gap addressed in this study</p>
+        <p class="text-sm text-slate-200 font-light leading-relaxed">Rather than introducing another multi-component EEG pipeline, this work focuses on a comparative investigation of four optimization algorithms paired with a Transformer classifier. The central question is how different hyperparameter-search strategies influence the final model configuration and its reported classification and error metrics under the study's Bonn A-versus-E experimental setup.</p>
+      </div>
+    </article>
 
-      <!-- 7. Hyperparameter Optimization (Table 3) -->
-      <div class="editorial-card rounded-2xl p-6 sm:p-8">
-        <h2 class="text-lg sm:text-xl font-bold text-slate-50 mb-4"><span class="font-mono text-sky-400 mr-2">07.</span>Hyperparameter Optimization (Optimal Values)</h2>
+    <!-- 03. Objectives and contribution -->
+    <article class="editorial-card rounded-2xl p-6 sm:p-8">
+      <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-sky-400 mb-2">03 / Research Questions &amp; Objectives</p>
+      <h2 class="text-lg sm:text-xl font-bold text-slate-50 mb-4">What does the comparative study investigate?</h2>
+      <ul class="list-disc pl-5 space-y-3 text-slate-300 text-sm sm:text-base font-light leading-relaxed">
+        <li>Develop a Transformer-based deep learning framework for binary classification of healthy and ictal EEG recordings.</li>
+        <li>Investigate the effect of hyperparameter selection on the configuration and evaluation behavior of the Transformer model.</li>
+        <li>Compare Hyperband, BOHB, PSO and APSO as four alternative optimization strategies.</li>
+        <li>Evaluate the independently optimized models using test accuracy, MSE, RMSE, AE, cross-entropy loss, R² score and confusion matrices.</li>
+        <li>Identify which optimization strategy provides the most favorable metric profile within the selected dataset and experimental protocol.</li>
+      </ul>
+      <div class="bg-base-900 rounded-xl p-5 border border-amber-400/20 mt-5">
+        <p class="font-mono text-[10px] uppercase tracking-wider text-amber-300 mb-2">Task definition</p>
+        <p class="text-sm text-slate-200 font-light leading-relaxed">This is a binary EEG-segment classification experiment using selected recordings from Bonn subsets A and E. It is not a prospective seizure-prediction study, a patient-level clinical diagnostic evaluation, or a clinically validated medical system.</p>
+      </div>
+    </article>
+
+    <!-- 04. Dataset -->
+    <article class="editorial-card rounded-2xl p-6 sm:p-8 space-y-5">
+      <div>
+        <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-sky-400 mb-2">04 / Dataset &amp; Signal Preparation</p>
+        <h2 class="text-lg sm:text-xl font-bold text-slate-50 mb-3">Bonn University EEG dataset.</h2>
+        <p class="text-slate-300 text-sm sm:text-base font-light leading-relaxed">The Bonn University EEG dataset contains five subsets, A–E, with 100 single-channel recordings in each subset. Each original recording contains 4,096 samples, spans approximately 23.6 seconds and was recorded at 173.61 Hz. The subsets represent different recording conditions across healthy subjects and people with epilepsy.</p>
+      </div>
+      <div class="overflow-x-auto border border-slate-400/15 rounded-xl">
+        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+          <thead><tr class="bg-base-900 text-sky-300"><th class="p-3 border-b border-slate-400/15">Subset</th><th class="p-3 border-b border-slate-400/15">Recording condition</th><th class="p-3 border-b border-slate-400/15">Used in this study?</th></tr></thead>
+          <tbody class="divide-y divide-slate-400/10 text-slate-300">
+            <tr><td class="p-3 font-semibold text-slate-100">A</td><td class="p-3">Healthy subjects, awake with eyes open</td><td class="p-3 text-emerald-300">Yes · Class 0</td></tr>
+            <tr><td class="p-3 font-semibold text-slate-100">B</td><td class="p-3">Healthy subjects, awake with eyes closed</td><td class="p-3">No</td></tr>
+            <tr><td class="p-3 font-semibold text-slate-100">C</td><td class="p-3">Epilepsy patients, interictal recordings</td><td class="p-3">No</td></tr>
+            <tr><td class="p-3 font-semibold text-slate-100">D</td><td class="p-3">Epilepsy patients, interictal recordings</td><td class="p-3">No</td></tr>
+            <tr><td class="p-3 font-semibold text-slate-100">E</td><td class="p-3">Ictal seizure activity</td><td class="p-3 text-emerald-300">Yes · Class 1</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="bg-base-900 rounded-xl p-5 border border-slate-400/15">
+          <div class="flex items-center justify-between gap-3 mb-3"><h3 class="text-base font-bold text-slate-50">Set A · Healthy</h3><span class="font-mono text-xs text-sky-300">Label 0</span></div>
+          <div class="text-3xl font-bold text-slate-50">100</div>
+          <p class="text-sm text-slate-300 font-light mt-1">Eyes-open recordings from healthy subjects.</p>
+        </div>
+        <div class="bg-base-900 rounded-xl p-5 border border-slate-400/15">
+          <div class="flex items-center justify-between gap-3 mb-3"><h3 class="text-base font-bold text-slate-50">Set E · Ictal</h3><span class="font-mono text-xs text-amber-300">Label 1</span></div>
+          <div class="text-3xl font-bold text-slate-50">100</div>
+          <p class="text-sm text-slate-300 font-light mt-1">Recordings containing seizure activity.</p>
+        </div>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div class="bg-base-900 rounded-xl p-4 border border-slate-400/10"><p class="text-xs text-slate-400">Sampling rate</p><p class="text-lg font-semibold text-slate-100 mt-1">173.61 Hz</p></div>
+        <div class="bg-base-900 rounded-xl p-4 border border-slate-400/10"><p class="text-xs text-slate-400">Original length</p><p class="text-lg font-semibold text-slate-100 mt-1">4,096 samples</p></div>
+        <div class="bg-base-900 rounded-xl p-4 border border-slate-400/10"><p class="text-xs text-slate-400">Model input</p><p class="text-lg font-semibold text-slate-100 mt-1">1,041 samples</p></div>
+        <div class="bg-base-900 rounded-xl p-4 border border-slate-400/10"><p class="text-xs text-slate-400">Input duration</p><p class="text-lg font-semibold text-slate-100 mt-1">≈ 6 seconds</p></div>
+      </div>
+      <div>
+        <h3 class="text-sm font-bold text-slate-100 mb-3">Signal preparation pipeline</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+          <div class="bg-base-900 rounded-xl p-4 border border-slate-400/10"><p class="font-mono text-[10px] text-sky-300 mb-2">01 · SELECT</p><p class="text-sm text-slate-200 font-medium">Subsets A and E</p><p class="text-xs text-slate-400 mt-1">100 recordings per class</p></div>
+          <div class="bg-base-900 rounded-xl p-4 border border-slate-400/10"><p class="font-mono text-[10px] text-sky-300 mb-2">02 · TRUNCATE</p><p class="text-sm text-slate-200 font-medium">First 1,041 samples</p><p class="text-xs text-slate-400 mt-1">Fixed-length input sequences</p></div>
+          <div class="bg-base-900 rounded-xl p-4 border border-slate-400/10"><p class="font-mono text-[10px] text-sky-300 mb-2">03 · LABEL</p><p class="text-sm text-slate-200 font-medium">Binary labels</p><p class="text-xs text-slate-400 mt-1">0 = Healthy · 1 = Ictal</p></div>
+          <div class="bg-base-900 rounded-xl p-4 border border-slate-400/10"><p class="font-mono text-[10px] text-sky-300 mb-2">04 · PREPARE</p><p class="text-sm text-slate-200 font-medium">Shuffle &amp; reshape</p><p class="text-xs text-slate-400 mt-1">Categorical class preparation</p></div>
+        </div>
+      </div>
+      <p class="text-xs text-slate-400 leading-relaxed">The first 1,041 samples correspond to approximately six seconds at 173.61 Hz. The manuscript describes random shuffling, reshaping and categorization before the signals are supplied to the Transformer model.</p>
+      <div class="flex flex-wrap items-center gap-3 pt-2">
+        <a href="https://www.ukbonn.de/epileptologie/arbeitsgruppen/ag-lehnertz-neurophysik/downloads/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-xs font-medium text-sky-300 hover:text-sky-200"><i class="fa-solid fa-arrow-up-right-from-square"></i> Official Bonn Epileptology dataset downloads</a>
+      </div>
+    </article>
+
+    <!-- 05. Data split -->
+    <article class="editorial-card rounded-2xl p-6 sm:p-8 space-y-5">
+      <div>
+        <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-sky-400 mb-2">05 / Data Partitioning &amp; Evaluation Protocol</p>
+        <h2 class="text-lg sm:text-xl font-bold text-slate-50 mb-3">An 80:20 split, independently shuffled for each optimizer.</h2>
+        <p class="text-slate-300 text-sm sm:text-base font-light leading-relaxed">The manuscript describes an 80:20 division of the 200 selected recordings. This corresponds to 160 recordings (80%) for model training and 40 recordings (20%) for validation/performance evaluation, which the results section refers to as unseen test data. Each optimization model was trained independently after randomized shuffling; therefore, the 40-recording evaluation partition did not contain the exact same class composition for every optimizer.</p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div class="bg-base-900 rounded-xl p-5 border border-slate-400/10"><p class="font-mono text-[10px] uppercase tracking-wider text-sky-300 mb-2">Training partition · 80%</p><p class="text-3xl font-bold text-slate-50">160</p><p class="text-xs text-slate-400 mt-1">Recordings from the selected dataset</p></div>
+        <div class="bg-base-900 rounded-xl p-5 border border-amber-400/15"><p class="font-mono text-[10px] uppercase tracking-wider text-amber-300 mb-2">Evaluation partition · 20%</p><p class="text-3xl font-bold text-slate-50">40</p><p class="text-xs text-slate-400 mt-1">Unseen recordings reported per optimizer</p></div>
+      </div>
+      <div>
+        <h3 class="text-sm font-bold text-slate-100 mb-3">Composition of each optimizer's 40-recording evaluation set</h3>
         <div class="overflow-x-auto border border-slate-400/15 rounded-xl">
-          <table class="w-full text-left border-collapse text-xs sm:text-sm font-mono">
-            <thead>
-              <tr class="bg-base-900 text-sky-300">
-                <th class="p-3.5 border-b border-slate-400/15">Parameter</th>
-                <th class="p-3.5 border-b border-slate-400/15">HBO</th>
-                <th class="p-3.5 border-b border-slate-400/15">BOHB</th>
-                <th class="p-3.5 border-b border-slate-400/15">PSO</th>
-                <th class="p-3.5 border-b border-slate-400/15">APSO</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-slate-400/10">
-              <tr><td class="p-3.5 text-slate-200 font-sans">Learning Rate</td><td class="p-3.5 text-slate-300">0.001</td><td class="p-3.5 text-sky-300 font-semibold">0.001</td><td class="p-3.5 text-slate-300">0.01</td><td class="p-3.5 text-slate-300">0.001</td></tr>
-              <tr><td class="p-3.5 text-slate-200 font-sans">Epochs</td><td class="p-3.5 text-slate-300">15</td><td class="p-3.5 text-sky-300 font-semibold">15</td><td class="p-3.5 text-slate-300">15</td><td class="p-3.5 text-slate-300">15</td></tr>
-              <tr><td class="p-3.5 text-slate-200 font-sans">Mini-batch Size</td><td class="p-3.5 text-slate-300">8</td><td class="p-3.5 text-sky-300 font-semibold">6</td><td class="p-3.5 text-slate-300">8</td><td class="p-3.5 text-slate-300">8</td></tr>
-              <tr><td class="p-3.5 text-slate-200 font-sans">Optimizer</td><td class="p-3.5 text-slate-300">Adam</td><td class="p-3.5 text-sky-300 font-semibold">Adam</td><td class="p-3.5 text-slate-300">Adam</td><td class="p-3.5 text-slate-300">Adam</td></tr>
-              <tr><td class="p-3.5 text-slate-200 font-sans">Hidden Size</td><td class="p-3.5 text-slate-300">256</td><td class="p-3.5 text-sky-300 font-semibold">128</td><td class="p-3.5 text-slate-300">256</td><td class="p-3.5 text-slate-300">256</td></tr>
-              <tr><td class="p-3.5 text-slate-200 font-sans">Attention Heads</td><td class="p-3.5 text-slate-300">8</td><td class="p-3.5 text-sky-300 font-semibold">4</td><td class="p-3.5 text-slate-300">8</td><td class="p-3.5 text-slate-300">4</td></tr>
-              <tr><td class="p-3.5 text-slate-200 font-sans">Feed-Forward Network</td><td class="p-3.5 text-slate-300">1024</td><td class="p-3.5 text-sky-300 font-semibold">256</td><td class="p-3.5 text-slate-300">512</td><td class="p-3.5 text-slate-300">512</td></tr>
-              <tr><td class="p-3.5 text-slate-200 font-sans">Dropout</td><td class="p-3.5 text-slate-300">0.3</td><td class="p-3.5 text-sky-300 font-semibold">0.3</td><td class="p-3.5 text-slate-300">0.286</td><td class="p-3.5 text-slate-300">0.3</td></tr>
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead><tr class="bg-base-900 text-sky-300"><th class="p-3 border-b border-slate-400/15">Optimizer</th><th class="p-3 border-b border-slate-400/15">Healthy (A)</th><th class="p-3 border-b border-slate-400/15">Seizure (E)</th><th class="p-3 border-b border-slate-400/15">Total</th><th class="p-3 border-b border-slate-400/15">Reported accuracy</th></tr></thead>
+            <tbody class="divide-y divide-slate-400/10 text-slate-300">
+              <tr><td class="p-3 font-semibold text-slate-100">BOHB</td><td class="p-3">24</td><td class="p-3">16</td><td class="p-3">40</td><td class="p-3 text-emerald-300">100%</td></tr>
+              <tr><td class="p-3 font-semibold text-slate-100">Hyperband</td><td class="p-3">19</td><td class="p-3">21</td><td class="p-3">40</td><td class="p-3 text-emerald-300">100%</td></tr>
+              <tr><td class="p-3 font-semibold text-slate-100">PSO</td><td class="p-3">17</td><td class="p-3">23</td><td class="p-3">40</td><td class="p-3 text-emerald-300">100%</td></tr>
+              <tr><td class="p-3 font-semibold text-slate-100">APSO</td><td class="p-3">21</td><td class="p-3">19</td><td class="p-3">40</td><td class="p-3 text-emerald-300">100%</td></tr>
             </tbody>
           </table>
         </div>
       </div>
+      <p class="text-xs text-slate-400 leading-relaxed">The class counts above are reported separately for each independently shuffled optimizer split. The four models therefore have equal evaluation-set sizes, but their evaluation recordings are not necessarily identical. The page follows the manuscript’s stated 80:20 partition and does not assume an additional fixed-size validation split.</p>
+    </article>
 
-      <!-- 8. Training, Validation & Testing -->
-      <div class="editorial-card rounded-2xl p-6 sm:p-8 space-y-5">
-        <h2 class="text-lg sm:text-xl font-bold text-slate-50"><span class="font-mono text-sky-400 mr-2">08.</span>Training, Validation &amp; Testing</h2>
-        <p class="text-slate-300 text-sm sm:text-base font-light">
-          Simulations executed in <strong class="text-slate-100">MATLAB R2025b</strong> on a <strong class="text-slate-100">12th Gen Intel® Core™ i5-1235U</strong> processor with <strong class="text-slate-100">8 GB RAM</strong> and Windows 11 (x64).
-        </p>
+    <!-- 06. Transformer architecture -->
+    <article class="editorial-card rounded-2xl p-6 sm:p-8 space-y-5">
+      <div>
+        <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-sky-400 mb-2">06 / Model Architecture</p>
+        <h2 class="text-lg sm:text-xl font-bold text-slate-50 mb-3">Transformer-based sequence classification.</h2>
+        <p class="text-slate-300 text-sm sm:text-base font-light leading-relaxed">The prepared EEG sequence is supplied to a Transformer-based deep learning model. Its attention mechanism learns relationships across positions in the input sequence, while feed-forward components transform the learned representations. The model then produces an output for the binary classification task: healthy (class 0) or ictal (class 1). The architecture below is the Transformer workflow documented in the project repository.</p>
+      </div>
+      <figure class="bg-base-900 border border-slate-400/15 rounded-xl p-4">
+        <img src="https://raw.githubusercontent.com/mr-hmxa/eeg-transformer-optimization/main/documentation/flowcharts/Transformer_Flowchart.png" alt="Transformer architecture flowchart for EEG sequence classification" class="zoomable-fig w-full max-h-[520px] object-contain mx-auto rounded-lg bg-white/95 p-2" onclick="openLightbox(this)" loading="lazy" />
+        <figcaption class="text-xs font-mono text-slate-400 mt-3 text-center">Figure 1 · Transformer model architecture</figcaption>
+      </figure>
+    </article>
+
+    <!-- 07. Optimization methodology -->
+    <article class="editorial-card rounded-2xl p-6 sm:p-8 space-y-5">
+      <div>
+        <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-sky-400 mb-2">07 / Hyperparameter Optimization</p>
+        <h2 class="text-lg sm:text-xl font-bold text-slate-50 mb-3">Four search strategies, one comparative study.</h2>
+        <p class="text-slate-300 text-sm sm:text-base font-light leading-relaxed">The study compares HBO, Bayesian Optimization with Hyperband (BOHB), Particle Swarm Optimization (PSO), and Adaptive Particle Swarm Optimization (APSO). HBO and BOHB use staged resource allocation to screen candidate configurations, while PSO and APSO use population-based search. Each method independently selects a configuration for the Transformer model.</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-base-900 rounded-xl p-5 border border-slate-400/15"><p class="font-mono text-[10px] uppercase tracking-wider text-sky-300 mb-2">01 · Successive resource allocation</p><h3 class="text-base font-bold text-slate-50 mb-2">Hyperband</h3><p class="text-sm text-slate-300 font-light leading-relaxed">HBO evaluates candidate hyperparameter configurations in brackets. Weaker candidates are stopped early, allowing more training resources to be directed toward configurations that perform more promisingly.</p></div>
+        <div class="bg-base-900 rounded-xl p-5 border border-sky-400/20"><p class="font-mono text-[10px] uppercase tracking-wider text-sky-300 mb-2">02 · Bayesian search + resource allocation</p><h3 class="text-base font-bold text-slate-50 mb-2">Bayesian Optimization with Hyperband (BOHB)</h3><p class="text-sm text-slate-300 font-light leading-relaxed">BOHB combines Bayesian-guided probabilistic configuration selection with Hyperband's staged resource allocation. The Bayesian component guides which configurations to evaluate, while the resource-allocation strategy determines how much training budget they receive.</p></div>
+        <div class="bg-base-900 rounded-xl p-5 border border-slate-400/15"><p class="font-mono text-[10px] uppercase tracking-wider text-sky-300 mb-2">03 · Population-based search</p><h3 class="text-base font-bold text-slate-50 mb-2">Particle Swarm Optimization (PSO)</h3><p class="text-sm text-slate-300 font-light leading-relaxed">PSO maintains a swarm of candidate solutions. Particle positions are updated using each particle's experience and the swarm's global-best solution to search for effective hyperparameter combinations.</p></div>
+        <div class="bg-base-900 rounded-xl p-5 border border-slate-400/15"><p class="font-mono text-[10px] uppercase tracking-wider text-sky-300 mb-2">04 · Adaptive swarm search</p><h3 class="text-base font-bold text-slate-50 mb-2">Adaptive Particle Swarm Optimization (APSO)</h3><p class="text-sm text-slate-300 font-light leading-relaxed">APSO applies adaptive parameter and particle-position updates during swarm search. In the reported implementation, particle updates are guided by the global-best position and a fitness function combining training and validation accuracy.</p></div>
+      </div>
+
+      <div class="border-t border-slate-400/10 pt-5">
+        <h3 class="text-base font-bold text-slate-50 mb-3">Algorithm-specific search setup</h3>
+        <div class="space-y-4">
+          <div class="bg-base-900 rounded-xl p-5 border border-slate-400/10">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2"><h4 class="text-sm font-bold text-slate-100">Hyperband search procedure</h4><span class="font-mono text-[10px] text-sky-300">33 sampled configurations</span></div>
+            <p class="text-sm text-slate-300 font-light leading-relaxed mb-3">The manuscript describes 72 available hyperparameter combinations, from which 33 configurations were selected across three brackets.</p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div class="rounded-lg border border-slate-400/10 p-3"><p class="font-mono text-[10px] text-sky-300 mb-1">BRACKET 2</p><p class="text-sm text-slate-100 font-semibold">18 → 6 → 2</p><p class="text-xs text-slate-400 mt-1">3 epochs, then 5 epochs, then the top 2 configurations receive full training up to 15 epochs.</p></div>
+              <div class="rounded-lg border border-slate-400/10 p-3"><p class="font-mono text-[10px] text-sky-300 mb-1">BRACKET 1</p><p class="text-sm text-slate-100 font-semibold">9 → 3</p><p class="text-xs text-slate-400 mt-1">9 unique configurations start at 5 epochs; the top 3 continue to full training up to 15 epochs.</p></div>
+              <div class="rounded-lg border border-slate-400/10 p-3"><p class="font-mono text-[10px] text-sky-300 mb-1">BRACKET 0</p><p class="text-sm text-slate-100 font-semibold">6 configurations</p><p class="text-xs text-slate-400 mt-1">6 unique configurations are trained directly up to the 15-epoch maximum.</p></div>
+            </div>
+          </div>
+          <div class="bg-base-900 rounded-xl p-5 border border-slate-400/10">
+            <h4 class="text-sm font-bold text-slate-100 mb-2">BOHB search procedure</h4>
+            <p class="text-sm text-slate-300 font-light leading-relaxed">BOHB uses the same three-bracket resource-allocation structure described for Hyperband: 18 configurations in bracket 2, 9 in bracket 1 and 6 in bracket 0, for 33 configurations in total. Bayesian-guided selection is added to direct the search toward promising hyperparameter combinations.</p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="bg-base-900 rounded-xl p-5 border border-slate-400/10"><h4 class="text-sm font-bold text-slate-100 mb-2">PSO configuration search</h4><p class="text-sm text-slate-300 font-light leading-relaxed">The implementation uses 10 particles and up to 6 iterations, corresponding to approximately 60 candidate evaluations. Each candidate receives a short 2-epoch training run. The validation F1-score is used as the fitness measure, with the objective formulated as minimizing 1 − F1. The selected configuration is then used for final Transformer training up to 15 epochs.</p></div>
+            <div class="bg-base-900 rounded-xl p-5 border border-slate-400/10"><h4 class="text-sm font-bold text-slate-100 mb-2">APSO configuration search</h4><p class="text-sm text-slate-300 font-light leading-relaxed">The implementation uses 10 particles and 6 optimization iterations, giving approximately 60 candidate evaluations. Candidates are evaluated using 3-epoch training runs. Fitness is based on a weighted combination of validation and training accuracy, with adaptive particle updates guided by the global-best position. The selected configuration is then trained up to 15 epochs.</p></div>
+          </div>
+        </div>
+      </div>
+
+      <p class="text-xs text-slate-400 leading-relaxed">The explored model-design variables included learning rate, number of attention heads, number of Transformer layers, hidden dimension, mini-batch size and dropout. The four methods are described according to their individual search procedures; identical search ranges or evaluation budgets should not be assumed unless specified by their respective implementations.</p>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <figure class="bg-base-900 border border-slate-400/15 rounded-xl p-4"><img src="https://raw.githubusercontent.com/mr-hmxa/eeg-transformer-optimization/main/documentation/flowcharts/Hyperband_Flowchart.png" alt="Hyperband optimization workflow" class="zoomable-fig w-full h-60 object-contain mx-auto rounded-lg bg-white/95 p-2" onclick="openLightbox(this)" loading="lazy" /><figcaption class="text-xs font-mono text-slate-400 mt-3 text-center">Figure 2 · Hyperband workflow</figcaption></figure>
+        <figure class="bg-base-900 border border-slate-400/15 rounded-xl p-4"><img src="https://raw.githubusercontent.com/mr-hmxa/eeg-transformer-optimization/main/documentation/flowcharts/BOHB_Flowchart.png" alt="BOHB optimization workflow" class="zoomable-fig w-full h-60 object-contain mx-auto rounded-lg bg-white/95 p-2" onclick="openLightbox(this)" loading="lazy" /><figcaption class="text-xs font-mono text-slate-400 mt-3 text-center">Figure 3 · BOHB workflow</figcaption></figure>
+        <figure class="bg-base-900 border border-slate-400/15 rounded-xl p-4"><img src="https://raw.githubusercontent.com/mr-hmxa/eeg-transformer-optimization/main/documentation/flowcharts/PSO_Flowchart.png" alt="Particle Swarm Optimization workflow" class="zoomable-fig w-full h-60 object-contain mx-auto rounded-lg bg-white/95 p-2" onclick="openLightbox(this)" loading="lazy" /><figcaption class="text-xs font-mono text-slate-400 mt-3 text-center">Figure 4 · PSO workflow</figcaption></figure>
+        <figure class="bg-base-900 border border-slate-400/15 rounded-xl p-4"><img src="https://raw.githubusercontent.com/mr-hmxa/eeg-transformer-optimization/main/documentation/flowcharts/APSO_Flowchart.png" alt="Adaptive Particle Swarm Optimization workflow" class="zoomable-fig w-full h-60 object-contain mx-auto rounded-lg bg-white/95 p-2" onclick="openLightbox(this)" loading="lazy" /><figcaption class="text-xs font-mono text-slate-400 mt-3 text-center">Figure 5 · APSO workflow</figcaption></figure>
+      </div>
+    </article>
+
+    <!-- 08. Final hyperparameters -->
+    <article class="editorial-card rounded-2xl p-6 sm:p-8 space-y-4">
+      <div>
+        <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-sky-400 mb-2">08 / Reported Model Configurations</p>
+        <h2 class="text-lg sm:text-xl font-bold text-slate-50 mb-2">Final selected hyperparameter values.</h2>
+        <p class="text-slate-300 text-sm font-light leading-relaxed">The table reproduces the final values reported for each optimized Transformer model. BOHB's selected configuration used a smaller hidden dimension, fewer attention heads and a smaller mini-batch than the other reported configurations.</p>
+      </div>
+      <div class="overflow-x-auto border border-slate-400/15 rounded-xl">
+        <table class="w-full text-left border-collapse text-xs sm:text-sm font-mono">
+          <thead><tr class="bg-base-900 text-sky-300"><th class="p-3.5 border-b border-slate-400/15">Parameter</th><th class="p-3.5 border-b border-slate-400/15">Hyperband</th><th class="p-3.5 border-b border-slate-400/15">BOHB</th><th class="p-3.5 border-b border-slate-400/15">PSO</th><th class="p-3.5 border-b border-slate-400/15">APSO</th></tr></thead>
+          <tbody class="divide-y divide-slate-400/10">
+            <tr><td class="p-3.5 text-slate-200 font-sans">Learning rate</td><td class="p-3.5 text-slate-300">0.001</td><td class="p-3.5 text-sky-300 font-semibold">0.001</td><td class="p-3.5 text-slate-300">0.01</td><td class="p-3.5 text-slate-300">0.001</td></tr>
+            <tr><td class="p-3.5 text-slate-200 font-sans">Epochs</td><td class="p-3.5 text-slate-300">15</td><td class="p-3.5 text-sky-300 font-semibold">15</td><td class="p-3.5 text-slate-300">15</td><td class="p-3.5 text-slate-300">15</td></tr>
+            <tr><td class="p-3.5 text-slate-200 font-sans">Mini-batch size</td><td class="p-3.5 text-slate-300">8</td><td class="p-3.5 text-sky-300 font-semibold">6</td><td class="p-3.5 text-slate-300">8</td><td class="p-3.5 text-slate-300">8</td></tr>
+            <tr><td class="p-3.5 text-slate-200 font-sans">Training optimizer</td><td class="p-3.5 text-slate-300">Adam</td><td class="p-3.5 text-sky-300 font-semibold">Adam</td><td class="p-3.5 text-slate-300">Adam</td><td class="p-3.5 text-slate-300">Adam</td></tr>
+            <tr><td class="p-3.5 text-slate-200 font-sans">Hidden dimension</td><td class="p-3.5 text-slate-300">256</td><td class="p-3.5 text-sky-300 font-semibold">128</td><td class="p-3.5 text-slate-300">256</td><td class="p-3.5 text-slate-300">256</td></tr>
+            <tr><td class="p-3.5 text-slate-200 font-sans">Attention heads</td><td class="p-3.5 text-slate-300">8</td><td class="p-3.5 text-sky-300 font-semibold">4</td><td class="p-3.5 text-slate-300">8</td><td class="p-3.5 text-slate-300">4</td></tr>
+            <tr><td class="p-3.5 text-slate-200 font-sans">Feed-forward dimension</td><td class="p-3.5 text-slate-300">1024</td><td class="p-3.5 text-sky-300 font-semibold">256</td><td class="p-3.5 text-slate-300">512</td><td class="p-3.5 text-slate-300">512</td></tr>
+            <tr><td class="p-3.5 text-slate-200 font-sans">Dropout</td><td class="p-3.5 text-slate-300">0.3</td><td class="p-3.5 text-sky-300 font-semibold">0.3</td><td class="p-3.5 text-slate-300">0.286</td><td class="p-3.5 text-slate-300">0.3</td></tr>
+            <tr><td class="p-3.5 text-slate-200 font-sans">Execution environment</td><td class="p-3.5 text-slate-300">CPU</td><td class="p-3.5 text-sky-300 font-semibold">CPU</td><td class="p-3.5 text-slate-300">CPU</td><td class="p-3.5 text-slate-300">CPU</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="text-xs text-slate-400 leading-relaxed">These are the final reported values, not a claim that every optimizer searched every parameter over an identical range. The manuscript's explored design variables also included the number of Transformer layers, which is not shown as a separate row in the final-configuration table.</p>
+    </article>
+
+    <!-- 09. Experimental environment and training curves -->
+    <article class="editorial-card rounded-2xl p-6 sm:p-8 space-y-5">
+      <div>
+        <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-sky-400 mb-2">09 / Experimental Environment &amp; Training Behavior</p>
+        <h2 class="text-lg sm:text-xl font-bold text-slate-50 mb-3">MATLAB-based implementation and model training.</h2>
+        <p class="text-slate-300 text-sm sm:text-base font-light leading-relaxed">All four Transformer optimization workflows were implemented and simulated in MATLAB R2025b using the Deep Learning, Statistical and Machine Learning Toolboxes. The models were executed on CPU under the same reported computing environment.</p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+        <div class="bg-base-900 rounded-xl p-4 border border-slate-400/10"><p class="text-xs text-slate-400">Processor</p><p class="text-sm font-semibold text-slate-100 mt-1">12th Gen Intel Core i5-1235U</p></div>
+        <div class="bg-base-900 rounded-xl p-4 border border-slate-400/10"><p class="text-xs text-slate-400">Memory</p><p class="text-sm font-semibold text-slate-100 mt-1">8 GB RAM</p></div>
+        <div class="bg-base-900 rounded-xl p-4 border border-slate-400/10"><p class="text-xs text-slate-400">Storage</p><p class="text-sm font-semibold text-slate-100 mt-1">256 GB SSD</p></div>
+        <div class="bg-base-900 rounded-xl p-4 border border-slate-400/10"><p class="text-xs text-slate-400">Operating system</p><p class="text-sm font-semibold text-slate-100 mt-1">Windows 11 · x64</p></div>
+        <div class="bg-base-900 rounded-xl p-4 border border-slate-400/10"><p class="text-xs text-slate-400">Programming environment</p><p class="text-sm font-semibold text-slate-100 mt-1">MATLAB R2025b</p></div>
+        <div class="bg-base-900 rounded-xl p-4 border border-slate-400/10"><p class="text-xs text-slate-400">Execution</p><p class="text-sm font-semibold text-slate-100 mt-1">CPU-based</p></div>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 pt-2">
+        <figure class="bg-base-900 border border-slate-400/15 rounded-xl p-4"><img src="https://raw.githubusercontent.com/mr-hmxa/eeg-transformer-optimization/main/results/training-curves/Training%20Accuracy.png" alt="Training accuracy curves for the four optimized Transformer models" class="zoomable-fig w-full max-h-[520px] object-contain mx-auto rounded-lg bg-white/95 p-2" onclick="openLightbox(this)" loading="lazy" /><figcaption class="text-xs font-mono text-slate-400 mt-3 text-center">Figure 6a · Training accuracy comparison</figcaption></figure>
+        <figure class="bg-base-900 border border-slate-400/15 rounded-xl p-4"><img src="https://raw.githubusercontent.com/mr-hmxa/eeg-transformer-optimization/main/results/training-curves/Training%20Loss.png" alt="Training loss curves for the four optimized Transformer models" class="zoomable-fig w-full max-h-[520px] object-contain mx-auto rounded-lg bg-white/95 p-2" onclick="openLightbox(this)" loading="lazy" /><figcaption class="text-xs font-mono text-slate-400 mt-3 text-center">Figure 6b · Training loss comparison</figcaption></figure>
+      </div>
+      <p class="text-xs text-slate-400 leading-relaxed">The training curves visualize the recorded training accuracy and loss for the selected model configuration from each optimization workflow. Training behavior is interpreted alongside the independent evaluation metrics and confusion matrices; training curves alone do not establish generalization.</p>
+    </article>
+
+    <!-- 10. Evaluation results -->
+    <article class="editorial-card rounded-2xl p-6 sm:p-8 space-y-7">
+      <div>
+        <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-sky-400 mb-2">10 / Results &amp; Comparative Analysis</p>
+        <h2 class="text-lg sm:text-xl font-bold text-slate-50 mb-3">BOHB achieved the strongest overall metric profile.</h2>
+        <p class="text-slate-300 text-sm sm:text-base font-light leading-relaxed">The manuscript reports 100% testing accuracy for each of the four independently optimized models on its respective 40-recording evaluation partition. Since accuracy is identical across the reported models, the error and fit metrics provide additional distinctions: BOHB recorded the lowest MSE, RMSE, AE and cross-entropy, together with the highest R² score.</p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div class="bg-base-900 rounded-xl p-5 border border-sky-400/20"><p class="font-mono text-[10px] uppercase tracking-wider text-sky-300 mb-2">Test accuracy</p><p class="text-3xl font-bold text-slate-50">100%</p><p class="text-xs text-slate-400 mt-1">Reported for all four models</p></div>
+        <div class="bg-base-900 rounded-xl p-5 border border-slate-400/10"><p class="font-mono text-[10px] uppercase tracking-wider text-slate-400 mb-2">Lowest MSE</p><p class="text-3xl font-bold text-slate-50">0.0008</p><p class="text-xs text-slate-400 mt-1">BOHB</p></div>
+        <div class="bg-base-900 rounded-xl p-5 border border-slate-400/10"><p class="font-mono text-[10px] uppercase tracking-wider text-slate-400 mb-2">Highest R²</p><p class="text-3xl font-bold text-slate-50">0.996</p><p class="text-xs text-slate-400 mt-1">BOHB</p></div>
+      </div>
+      <div class="overflow-x-auto border border-slate-400/15 rounded-xl">
+        <table class="w-full text-left border-collapse text-xs sm:text-sm font-mono">
+          <thead><tr class="bg-base-900 text-sky-300"><th class="p-3.5 border-b border-slate-400/15">Model</th><th class="p-3.5 border-b border-slate-400/15">Accuracy</th><th class="p-3.5 border-b border-slate-400/15">MSE ↓</th><th class="p-3.5 border-b border-slate-400/15">R² ↑</th><th class="p-3.5 border-b border-slate-400/15">RMSE ↓</th><th class="p-3.5 border-b border-slate-400/15">AE ↓</th><th class="p-3.5 border-b border-slate-400/15">Cross-Entropy ↓</th></tr></thead>
+          <tbody class="divide-y divide-slate-400/10">
+            <tr class="bg-sky-400/10"><td class="p-3.5 font-sans font-bold text-sky-300">BOHB</td><td class="p-3.5 text-slate-50 font-semibold">100%</td><td class="p-3.5 text-slate-50 font-semibold">0.0008</td><td class="p-3.5 text-slate-50 font-semibold">0.996</td><td class="p-3.5 text-slate-50 font-semibold">0.028</td><td class="p-3.5 text-slate-50 font-semibold">0.009</td><td class="p-3.5 text-slate-50 font-semibold">0.010</td></tr>
+            <tr><td class="p-3.5 font-sans text-slate-100">Hyperband</td><td class="p-3.5 text-slate-300">100%</td><td class="p-3.5 text-slate-300">0.0017</td><td class="p-3.5 text-slate-300">0.993</td><td class="p-3.5 text-slate-300">0.042</td><td class="p-3.5 text-slate-300">0.013</td><td class="p-3.5 text-slate-300">0.014</td></tr>
+            <tr><td class="p-3.5 font-sans text-slate-100">PSO</td><td class="p-3.5 text-slate-300">100%</td><td class="p-3.5 text-slate-300">0.0031</td><td class="p-3.5 text-slate-300">0.987</td><td class="p-3.5 text-slate-300">0.056</td><td class="p-3.5 text-slate-300">0.014</td><td class="p-3.5 text-slate-300">0.016</td></tr>
+            <tr><td class="p-3.5 font-sans text-slate-100">APSO</td><td class="p-3.5 text-slate-300">100%</td><td class="p-3.5 text-slate-300">0.0043</td><td class="p-3.5 text-slate-300">0.982</td><td class="p-3.5 text-slate-300">0.065</td><td class="p-3.5 text-slate-300">0.016</td><td class="p-3.5 text-slate-300">0.019</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="text-xs text-slate-400 leading-relaxed">Lower values are preferable for MSE, RMSE, AE and cross-entropy; a higher R² indicates a stronger fit under that metric. Accuracy is reported separately and is not interchangeable with these error measures.</p>
+
+      <div>
+        <h3 class="text-base font-bold text-slate-100 mb-3">Metric-wise visual comparison</h3>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-          <figure class="bg-base-900 border border-slate-400/15 rounded-xl p-4">
-            <img src="https://raw.githubusercontent.com/mr-hmxa/eeg-transformer-optimization/main/results/training-curves/Training%20Accuracy.png" alt="Figure 6a: Training Accuracy Comparison" class="zoomable-fig w-full max-h-[520px] object-contain mx-auto rounded-lg bg-white/95 p-2" onclick="openLightbox(this)" loading="lazy" />
-            <figcaption class="text-xs font-mono text-slate-400 mt-3 text-center">Figure 6a: Training Accuracy Comparison</figcaption>
-          </figure>
-          <figure class="bg-base-900 border border-slate-400/15 rounded-xl p-4">
-            <img src="https://raw.githubusercontent.com/mr-hmxa/eeg-transformer-optimization/main/results/training-curves/Training%20Loss.png" alt="Figure 6b: Training Loss Comparison" class="zoomable-fig w-full max-h-[520px] object-contain mx-auto rounded-lg bg-white/95 p-2" onclick="openLightbox(this)" loading="lazy" />
-            <figcaption class="text-xs font-mono text-slate-400 mt-3 text-center">Figure 6b: Training Loss Comparison</figcaption>
-          </figure>
+          <figure class="bg-base-900 border border-slate-400/15 rounded-xl p-4"><img src="https://raw.githubusercontent.com/mr-hmxa/eeg-transformer-optimization/main/results/performance-metrics/per-sample-analysis/Per_Sample_MSE.png" alt="Per-sample MSE comparison across optimized Transformer models" class="zoomable-fig w-full max-h-[520px] object-contain mx-auto rounded-lg bg-white/95 p-2" onclick="openLightbox(this)" loading="lazy" /><figcaption class="text-xs font-mono text-slate-400 mt-3 text-center">Figure 7a · Per-sample MSE</figcaption></figure>
+          <figure class="bg-base-900 border border-slate-400/15 rounded-xl p-4"><img src="https://raw.githubusercontent.com/mr-hmxa/eeg-transformer-optimization/main/results/performance-metrics/MSE_Comparison.png" alt="Overall MSE comparison across optimized Transformer models" class="zoomable-fig w-full max-h-[520px] object-contain mx-auto rounded-lg bg-white/95 p-2" onclick="openLightbox(this)" loading="lazy" /><figcaption class="text-xs font-mono text-slate-400 mt-3 text-center">Figure 7b · Overall MSE comparison</figcaption></figure>
+          <figure class="bg-base-900 border border-slate-400/15 rounded-xl p-4"><img src="https://raw.githubusercontent.com/mr-hmxa/eeg-transformer-optimization/main/results/performance-metrics/per-sample-analysis/Per_Sample_R2.png" alt="Per-sample R squared scores across optimized Transformer models" class="zoomable-fig w-full max-h-[520px] object-contain mx-auto rounded-lg bg-white/95 p-2" onclick="openLightbox(this)" loading="lazy" /><figcaption class="text-xs font-mono text-slate-400 mt-3 text-center">Figure 8a · Per-sample R² score</figcaption></figure>
+          <figure class="bg-base-900 border border-slate-400/15 rounded-xl p-4"><img src="https://raw.githubusercontent.com/mr-hmxa/eeg-transformer-optimization/main/results/performance-metrics/R2_Comparison.png" alt="Overall R squared comparison across optimized Transformer models" class="zoomable-fig w-full max-h-[520px] object-contain mx-auto rounded-lg bg-white/95 p-2" onclick="openLightbox(this)" loading="lazy" /><figcaption class="text-xs font-mono text-slate-400 mt-3 text-center">Figure 8b · Overall R² comparison</figcaption></figure>
+          <figure class="bg-base-900 border border-slate-400/15 rounded-xl p-4"><img src="https://raw.githubusercontent.com/mr-hmxa/eeg-transformer-optimization/main/results/performance-metrics/per-sample-analysis/Per_Sample_RMSE.png" alt="Per-sample root mean squared error across optimized Transformer models" class="zoomable-fig w-full max-h-[520px] object-contain mx-auto rounded-lg bg-white/95 p-2" onclick="openLightbox(this)" loading="lazy" /><figcaption class="text-xs font-mono text-slate-400 mt-3 text-center">Figure 9a · Per-sample RMSE</figcaption></figure>
+          <figure class="bg-base-900 border border-slate-400/15 rounded-xl p-4"><img src="https://raw.githubusercontent.com/mr-hmxa/eeg-transformer-optimization/main/results/performance-metrics/RMSE_Comparison.png" alt="Overall root mean squared error comparison across optimized Transformer models" class="zoomable-fig w-full max-h-[520px] object-contain mx-auto rounded-lg bg-white/95 p-2" onclick="openLightbox(this)" loading="lazy" /><figcaption class="text-xs font-mono text-slate-400 mt-3 text-center">Figure 9b · Overall RMSE comparison</figcaption></figure>
+          <figure class="bg-base-900 border border-slate-400/15 rounded-xl p-4"><img src="https://raw.githubusercontent.com/mr-hmxa/eeg-transformer-optimization/main/results/performance-metrics/per-sample-analysis/Per_Sample_Absolute_Error.png" alt="Per-sample absolute error across optimized Transformer models" class="zoomable-fig w-full max-h-[520px] object-contain mx-auto rounded-lg bg-white/95 p-2" onclick="openLightbox(this)" loading="lazy" /><figcaption class="text-xs font-mono text-slate-400 mt-3 text-center">Figure 10a · Per-sample absolute error</figcaption></figure>
+          <figure class="bg-base-900 border border-slate-400/15 rounded-xl p-4"><img src="https://raw.githubusercontent.com/mr-hmxa/eeg-transformer-optimization/main/results/performance-metrics/Absolute_Error_Comparison.png" alt="Overall absolute error comparison across optimized Transformer models" class="zoomable-fig w-full max-h-[520px] object-contain mx-auto rounded-lg bg-white/95 p-2" onclick="openLightbox(this)" loading="lazy" /><figcaption class="text-xs font-mono text-slate-400 mt-3 text-center">Figure 10b · Overall absolute error comparison</figcaption></figure>
+          <figure class="bg-base-900 border border-slate-400/15 rounded-xl p-4"><img src="https://raw.githubusercontent.com/mr-hmxa/eeg-transformer-optimization/main/results/performance-metrics/per-sample-analysis/Per_Sample_CrossEntropy.png" alt="Per-sample cross entropy loss across optimized Transformer models" class="zoomable-fig w-full max-h-[520px] object-contain mx-auto rounded-lg bg-white/95 p-2" onclick="openLightbox(this)" loading="lazy" /><figcaption class="text-xs font-mono text-slate-400 mt-3 text-center">Figure 11a · Per-sample cross-entropy loss</figcaption></figure>
+          <figure class="bg-base-900 border border-slate-400/15 rounded-xl p-4"><img src="https://raw.githubusercontent.com/mr-hmxa/eeg-transformer-optimization/main/results/performance-metrics/CrossEntropy_Loss_Comparison.png" alt="Overall cross entropy loss comparison across optimized Transformer models" class="zoomable-fig w-full max-h-[520px] object-contain mx-auto rounded-lg bg-white/95 p-2" onclick="openLightbox(this)" loading="lazy" /><figcaption class="text-xs font-mono text-slate-400 mt-3 text-center">Figure 11b · Overall cross-entropy loss comparison</figcaption></figure>
         </div>
       </div>
 
-      <!-- 9. Experimental Results & Discussion -->
-      <div class="editorial-card rounded-2xl p-6 sm:p-8 space-y-8">
-        <div>
-          <h2 class="text-lg sm:text-xl font-bold text-slate-50 mb-4"><span class="font-mono text-sky-400 mr-2">09.</span>Experimental Results &amp; Discussion</h2>
-
-          <!-- Verified Metrics Table -->
-          <div class="overflow-x-auto border border-slate-400/15 rounded-xl mb-8">
-            <table class="w-full text-left border-collapse text-xs sm:text-sm font-mono">
-              <thead>
-                <tr class="bg-base-900 text-sky-300">
-                  <th class="p-3.5 border-b border-slate-400/15">Model</th>
-                  <th class="p-3.5 border-b border-slate-400/15">MSE</th>
-                  <th class="p-3.5 border-b border-slate-400/15">R² Score</th>
-                  <th class="p-3.5 border-b border-slate-400/15">RMSE</th>
-                  <th class="p-3.5 border-b border-slate-400/15">AE</th>
-                  <th class="p-3.5 border-b border-slate-400/15">Cross-Entropy</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-slate-400/10">
-                <tr class="bg-sky-400/10">
-                  <td class="p-3.5 font-sans font-bold text-sky-300">BOHB (Best)</td>
-                  <td class="p-3.5 text-slate-50 font-semibold">0.0008</td>
-                  <td class="p-3.5 text-slate-50 font-semibold">0.996</td>
-                  <td class="p-3.5 text-slate-50 font-semibold">0.028</td>
-                  <td class="p-3.5 text-slate-50 font-semibold">0.009</td>
-                  <td class="p-3.5 text-slate-50 font-semibold">0.010</td>
-                </tr>
-                <tr><td class="p-3.5 font-sans text-slate-100">HBO</td><td class="p-3.5 text-slate-300">0.0017</td><td class="p-3.5 text-slate-300">0.993</td><td class="p-3.5 text-slate-300">0.042</td><td class="p-3.5 text-slate-300">0.013</td><td class="p-3.5 text-slate-300">0.014</td></tr>
-                <tr><td class="p-3.5 font-sans text-slate-100">PSO</td><td class="p-3.5 text-slate-300">0.0031</td><td class="p-3.5 text-slate-300">0.987</td><td class="p-3.5 text-slate-300">0.056</td><td class="p-3.5 text-slate-300">0.014</td><td class="p-3.5 text-slate-300">0.016</td></tr>
-                <tr><td class="p-3.5 font-sans text-slate-100">APSO</td><td class="p-3.5 text-slate-300">0.0043</td><td class="p-3.5 text-slate-300">0.982</td><td class="p-3.5 text-slate-300">0.065</td><td class="p-3.5 text-slate-300">0.016</td><td class="p-3.5 text-slate-300">0.019</td></tr>
-              </tbody>
-            </table>
-          </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-            <figure class="bg-base-900 border border-slate-400/15 rounded-xl p-4">
-              <img src="https://raw.githubusercontent.com/mr-hmxa/eeg-transformer-optimization/main/results/performance-metrics/per-sample-analysis/Per_Sample_MSE.png" alt="Figure 7a: Per-Sample MSE" class="zoomable-fig w-full max-h-[520px] object-contain mx-auto rounded-lg bg-white/95 p-2" onclick="openLightbox(this)" loading="lazy" />              <figcaption class="text-xs font-mono text-slate-400 mt-3 text-center">Figure 7a: Per-Subject MSE Comparison</figcaption>
-            </figure>
-            <figure class="bg-base-900 border border-slate-400/15 rounded-xl p-4">
-              <img src="https://raw.githubusercontent.com/mr-hmxa/eeg-transformer-optimization/main/results/performance-metrics/MSE_Comparison.png" alt="Figure 7b: Overall MSE Comparison" class="zoomable-fig w-full max-h-[520px] object-contain mx-auto rounded-lg bg-white/95 p-2" onclick="openLightbox(this)" loading="lazy" />              <figcaption class="text-xs font-mono text-slate-400 mt-3 text-center">Figure 7b: Overall MSE Comparison</figcaption>
-            </figure>
-
-            <figure class="bg-base-900 border border-slate-400/15 rounded-xl p-4">
-              <img src="https://raw.githubusercontent.com/mr-hmxa/eeg-transformer-optimization/main/results/performance-metrics/per-sample-analysis/Per_Sample_R2.png" alt="Figure 8a: Per-Sample R² Visualization" class="zoomable-fig w-full max-h-[520px] object-contain mx-auto rounded-lg bg-white/95 p-2" onclick="openLightbox(this)" loading="lazy" />              <figcaption class="text-xs font-mono text-slate-400 mt-3 text-center">Figure 8a: Per-Subject R² Score</figcaption>
-            </figure>
-            <figure class="bg-base-900 border border-slate-400/15 rounded-xl p-4">
-              <img src="https://raw.githubusercontent.com/mr-hmxa/eeg-transformer-optimization/main/results/performance-metrics/R2_Comparison.png" alt="Figure 8b: Overall R² Comparison" class="zoomable-fig w-full max-h-[520px] object-contain mx-auto rounded-lg bg-white/95 p-2" onclick="openLightbox(this)" loading="lazy" />              <figcaption class="text-xs font-mono text-slate-400 mt-3 text-center">Figure 8b: Overall R² Score Comparison</figcaption>
-            </figure>
-
-            <figure class="bg-base-900 border border-slate-400/15 rounded-xl p-4">
-              <img src="https://raw.githubusercontent.com/mr-hmxa/eeg-transformer-optimization/main/results/performance-metrics/per-sample-analysis/Per_Sample_RMSE.png" alt="Figure 9a: Per-Sample RMSE" class="zoomable-fig w-full max-h-[520px] object-contain mx-auto rounded-lg bg-white/95 p-2" onclick="openLightbox(this)" loading="lazy" />              <figcaption class="text-xs font-mono text-slate-400 mt-3 text-center">Figure 9a: Per-Subject RMSE Comparison</figcaption>
-            </figure>
-            <figure class="bg-base-900 border border-slate-400/15 rounded-xl p-4">
-              <img src="https://raw.githubusercontent.com/mr-hmxa/eeg-transformer-optimization/main/results/performance-metrics/RMSE_Comparison.png" alt="Figure 9b: Overall RMSE Comparison" class="zoomable-fig w-full max-h-[520px] object-contain mx-auto rounded-lg bg-white/95 p-2" onclick="openLightbox(this)" loading="lazy" />              <figcaption class="text-xs font-mono text-slate-400 mt-3 text-center">Figure 9b: Overall RMSE Comparison</figcaption>
-            </figure>
-
-            <figure class="bg-base-900 border border-slate-400/15 rounded-xl p-4">
-              <img src="https://raw.githubusercontent.com/mr-hmxa/eeg-transformer-optimization/main/results/performance-metrics/per-sample-analysis/Per_Sample_Absolute_Error.png" alt="Figure 10a: Per-Sample Absolute Error" class="zoomable-fig w-full max-h-[520px] object-contain mx-auto rounded-lg bg-white/95 p-2" onclick="openLightbox(this)" loading="lazy" />              <figcaption class="text-xs font-mono text-slate-400 mt-3 text-center">Figure 10a: Per-Subject Absolute Error (AE)</figcaption>
-            </figure>
-            <figure class="bg-base-900 border border-slate-400/15 rounded-xl p-4">
-              <img src="https://raw.githubusercontent.com/mr-hmxa/eeg-transformer-optimization/main/results/performance-metrics/Absolute_Error_Comparison.png" alt="Figure 10b: Overall Absolute Error Comparison" class="zoomable-fig w-full max-h-[520px] object-contain mx-auto rounded-lg bg-white/95 p-2" onclick="openLightbox(this)" loading="lazy" />              <figcaption class="text-xs font-mono text-slate-400 mt-3 text-center">Figure 10b: Overall Absolute Error (AE) Comparison</figcaption>
-            </figure>
-
-            <figure class="bg-base-900 border border-slate-400/15 rounded-xl p-4">
-              <img src="https://raw.githubusercontent.com/mr-hmxa/eeg-transformer-optimization/main/results/performance-metrics/per-sample-analysis/Per_Sample_CrossEntropy.png" alt="Figure 11a: Per-Sample Cross-Entropy Loss" class="zoomable-fig w-full max-h-[520px] object-contain mx-auto rounded-lg bg-white/95 p-2" onclick="openLightbox(this)" loading="lazy" />              <figcaption class="text-xs font-mono text-slate-400 mt-3 text-center">Figure 11a: Per-Subject Cross-Entropy Test Loss</figcaption>
-            </figure>
-            <figure class="bg-base-900 border border-slate-400/15 rounded-xl p-4">
-              <img src="https://raw.githubusercontent.com/mr-hmxa/eeg-transformer-optimization/main/results/performance-metrics/CrossEntropy_Loss_Comparison.png" alt="Figure 11b: Overall Cross-Entropy Loss Comparison" class="zoomable-fig w-full max-h-[520px] object-contain mx-auto rounded-lg bg-white/95 p-2" onclick="openLightbox(this)" loading="lazy" />              <figcaption class="text-xs font-mono text-slate-400 mt-3 text-center">Figure 11b: Overall Cross-Entropy Test Loss Comparison</figcaption>
-            </figure>
-          </div>
-        </div>
-
-        <!-- 2x2 Confusion Matrices -->
-        <div class="pt-6 border-t border-slate-400/10">
-          <h3 class="text-base sm:text-lg font-bold text-slate-50 mb-4">Confusion Matrices (2×2 Test-Set Evaluation)</h3>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-            <figure class="bg-base-900 border border-slate-400/15 rounded-xl p-4">
-              <img src="https://raw.githubusercontent.com/mr-hmxa/eeg-transformer-optimization/main/results/confusion-matrices/BOHB_ConfusionMatrix.png" alt="Figure 12a: BOHB Confusion Matrix" class="zoomable-fig w-full max-h-[520px] object-contain mx-auto rounded-lg bg-white/95 p-2" onclick="openLightbox(this)" loading="lazy" />              <figcaption class="text-xs font-mono text-slate-400 mt-3 text-center">Figure 12a: BOHB Confusion Matrix (24 Healthy, 16 Seizure)</figcaption>
-            </figure>
-            <figure class="bg-base-900 border border-slate-400/15 rounded-xl p-4">
-              <img src="https://raw.githubusercontent.com/mr-hmxa/eeg-transformer-optimization/main/results/confusion-matrices/HBO_ConfusionMatrix.png" alt="Figure 12b: HBO Confusion Matrix" class="zoomable-fig w-full max-h-[520px] object-contain mx-auto rounded-lg bg-white/95 p-2" onclick="openLightbox(this)" loading="lazy" />              <figcaption class="text-xs font-mono text-slate-400 mt-3 text-center">Figure 12b: HBO Confusion Matrix (19 Healthy, 21 Seizure)</figcaption>
-            </figure>
-            <figure class="bg-base-900 border border-slate-400/15 rounded-xl p-4">
-              <img src="https://raw.githubusercontent.com/mr-hmxa/eeg-transformer-optimization/main/results/confusion-matrices/PSO_ConfusionMatrix.png" alt="Figure 12c: PSO Confusion Matrix" class="zoomable-fig w-full max-h-[520px] object-contain mx-auto rounded-lg bg-white/95 p-2" onclick="openLightbox(this)" loading="lazy" />            </figure>
-            <figure class="bg-base-900 border border-slate-400/15 rounded-xl p-4">
-              <img src="https://raw.githubusercontent.com/mr-hmxa/eeg-transformer-optimization/main/results/confusion-matrices/APSO_ConfusionMatrix.png" alt="Figure 12d: APSO Confusion Matrix" class="zoomable-fig w-full max-h-[520px] object-contain mx-auto rounded-lg bg-white/95 p-2" onclick="openLightbox(this)" loading="lazy" />              <figcaption class="text-xs font-mono text-slate-400 mt-3 text-center">Figure 12d: APSO Confusion Matrix (21 Healthy, 19 Seizure)</figcaption>
-            </figure>
-          </div>
+      <div class="pt-6 border-t border-slate-400/10">
+        <h3 class="text-base sm:text-lg font-bold text-slate-50 mb-2">Confusion matrices · test-set classification</h3>
+        <p class="text-sm text-slate-300 font-light leading-relaxed mb-4">The manuscript reports that each optimization model correctly classified all 40 recordings in its own evaluation partition. The confusion matrices show the class-wise outcomes for the independently shuffled splits.</p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <figure class="bg-base-900 border border-slate-400/15 rounded-xl p-4"><img src="https://raw.githubusercontent.com/mr-hmxa/eeg-transformer-optimization/main/results/confusion-matrices/BOHB_ConfusionMatrix.png" alt="BOHB confusion matrix for EEG evaluation data" class="zoomable-fig w-full max-h-[520px] object-contain mx-auto rounded-lg bg-white/95 p-2" onclick="openLightbox(this)" loading="lazy" /><figcaption class="text-xs font-mono text-slate-400 mt-3 text-center">Figure 12a · BOHB confusion matrix</figcaption></figure>
+          <figure class="bg-base-900 border border-slate-400/15 rounded-xl p-4"><img src="https://raw.githubusercontent.com/mr-hmxa/eeg-transformer-optimization/main/results/confusion-matrices/HBO_ConfusionMatrix.png" alt="Hyperband confusion matrix for EEG evaluation data" class="zoomable-fig w-full max-h-[520px] object-contain mx-auto rounded-lg bg-white/95 p-2" onclick="openLightbox(this)" loading="lazy" /><figcaption class="text-xs font-mono text-slate-400 mt-3 text-center">Figure 12b · Hyperband confusion matrix</figcaption></figure>
+          <figure class="bg-base-900 border border-slate-400/15 rounded-xl p-4"><img src="https://raw.githubusercontent.com/mr-hmxa/eeg-transformer-optimization/main/results/confusion-matrices/PSO_ConfusionMatrix.png" alt="Particle Swarm Optimization confusion matrix for EEG evaluation data" class="zoomable-fig w-full max-h-[520px] object-contain mx-auto rounded-lg bg-white/95 p-2" onclick="openLightbox(this)" loading="lazy" /><figcaption class="text-xs font-mono text-slate-400 mt-3 text-center">Figure 12c · PSO confusion matrix</figcaption></figure>
+          <figure class="bg-base-900 border border-slate-400/15 rounded-xl p-4"><img src="https://raw.githubusercontent.com/mr-hmxa/eeg-transformer-optimization/main/results/confusion-matrices/APSO_ConfusionMatrix.png" alt="Adaptive Particle Swarm Optimization confusion matrix for EEG evaluation data" class="zoomable-fig w-full max-h-[520px] object-contain mx-auto rounded-lg bg-white/95 p-2" onclick="openLightbox(this)" loading="lazy" /><figcaption class="text-xs font-mono text-slate-400 mt-3 text-center">Figure 12d · APSO confusion matrix</figcaption></figure>
         </div>
       </div>
+    </article>
 
-      <!-- 10. Conclusion & Publication Info -->
-      <div class="editorial-card rounded-2xl p-6 sm:p-8 space-y-5">
-        <h2 class="text-lg sm:text-xl font-bold text-slate-50"><span class="font-mono text-sky-400 mr-2">10.</span>Conclusion &amp; Publication Information</h2>
-        <p class="text-slate-300 text-sm sm:text-base font-light leading-relaxed">
-          BOHB achieved the best overall stability and lowest error scores (MSE: 0.0008, R²: 0.996, RMSE: 0.028, AE: 0.009, Cross-Entropy Loss: 0.010), confirming the advantage of combining Bayesian probabilistic modeling with Hyperband resource allocation for EEG-based Transformer optimization.
-        </p>
-        <div class="bg-base-900 rounded-xl p-5 border border-slate-400/15">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-            <span class="font-mono text-[11px] uppercase tracking-wider text-sky-400">Manuscript Status</span>
-            <span class="px-2.5 py-0.5 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-300 font-mono text-[10px]">
-              Submitted — Not Yet Published or Accepted
-            </span>
-          </div>
-          <p class="text-sm sm:text-base font-medium text-slate-100">
-            <em>A Comparative Analysis of Optimized Deep Learning Transformer Models for Epileptic Seizure Detection using EEG Signals.</em>
-          </p>
-          <p class="text-xs sm:text-sm text-slate-400 mt-1">Journal of Intelligent &amp; Fuzzy Systems</p>
-        </div>
+    <!-- 11. Interpretation and limitations -->
+    <article class="editorial-card rounded-2xl p-6 sm:p-8 space-y-4">
+      <div>
+        <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-sky-400 mb-2">11 / Interpretation &amp; Limitations</p>
+        <h2 class="text-lg sm:text-xl font-bold text-slate-50 mb-3">What the results do — and do not — establish.</h2>
+        <p class="text-slate-300 text-sm sm:text-base font-light leading-relaxed">Within the reported comparison, BOHB achieved the most favorable values across the listed error metrics and R², followed by Hyperband, PSO and APSO. The manuscript attributes BOHB's stronger metric profile to the combination of Bayesian-guided configuration selection and Hyperband-based resource allocation. This finding is specific to the reported dataset, task, model implementation and experimental protocol.</p>
       </div>
+      <ul class="list-disc pl-5 space-y-2 text-slate-300 text-sm font-light leading-relaxed">
+        <li>The experiment uses 200 recordings from two selected Bonn EEG subsets; results should be interpreted within this dataset and binary classification task.</li>
+        <li>Each optimizer's randomized evaluation partition contained 40 recordings, but the healthy/seizure composition differed. Therefore, the results do not represent evaluation on one identical set of 40 recordings across all four models.</li>
+        <li>The experiment classifies selected healthy and ictal EEG segments. It does not evaluate seizure-onset prediction or provide a warning time before a seizure.</li>
+        <li>Performance on this dataset does not establish cross-hospital, cross-device, cross-subject or external-dataset generalization.</li>
+        <li>The implementation is a research model and has not been clinically validated as a diagnostic or decision-support device.</li>
+      </ul>
+      <div class="bg-base-900 rounded-xl p-5 border border-slate-400/15">
+        <p class="font-mono text-[10px] uppercase tracking-wider text-sky-300 mb-2">Further research direction</p>
+        <p class="text-sm text-slate-200 font-light leading-relaxed">A natural next step is to examine robustness and generalization using independent EEG datasets and varied acquisition conditions, with clearly documented training, validation and external-test partitions. This would help determine how well the learned configurations transfer beyond the selected Bonn A/E recordings.</p>
+      </div>
+    </article>
 
-      <div class="pt-2">
-        <button onclick="navigateTo('home', 'projects')" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-sky-400 hover:bg-sky-300 text-base-950 font-semibold text-sm transition cursor-pointer">
-          <i class="fa-solid fa-arrow-left"></i> Back to Projects
-        </button>
+    <!-- 12. Research output and reproducibility -->
+    <article class="editorial-card rounded-2xl p-6 sm:p-8 space-y-5">
+      <div>
+        <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-sky-400 mb-2">12 / Research Output &amp; Reproducibility</p>
+        <h2 class="text-lg sm:text-xl font-bold text-slate-50 mb-3">Manuscript, MATLAB implementation and research materials.</h2>
+        <p class="text-slate-300 text-sm sm:text-base font-light leading-relaxed">The public repository organizes the four optimization implementations, Transformer training routines, methodological flowcharts, experimental setup notes, training curves, performance visualizations and confusion matrices. Separate MATLAB folders are maintained for the individual optimization approaches, alongside evaluation and visualization scripts.</p>
       </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-base-900 rounded-xl p-5 border border-slate-400/10"><p class="font-mono text-[10px] uppercase tracking-wider text-sky-300 mb-2">Implementation</p><p class="text-sm text-slate-200 font-medium">MATLAB · Deep Learning, Statistical &amp; Machine Learning Toolboxes</p><p class="text-xs text-slate-400 mt-2">Separate model folders for Hyperband, BOHB, PSO and APSO, with supporting Transformer training and evaluation routines.</p></div>
+        <div class="bg-base-900 rounded-xl p-5 border border-slate-400/10"><p class="font-mono text-[10px] uppercase tracking-wider text-sky-300 mb-2">Research artifacts</p><p class="text-sm text-slate-200 font-medium">Flowcharts · Results · Figures · Documentation</p><p class="text-xs text-slate-400 mt-2">Training curves, per-sample and aggregate metrics, confusion matrices and project README files.</p></div>
+      </div>
+      <div class="bg-base-900 rounded-xl p-5 border border-amber-400/20">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3"><span class="font-mono text-[11px] uppercase tracking-wider text-sky-300">Journal submission</span><span class="px-2.5 py-1 rounded-full bg-amber-500/10 border border-amber-400/30 text-amber-300 font-mono text-[10px]">Submitted · 05 Nov 2026</span></div>
+        <p class="text-sm sm:text-base font-semibold text-slate-100"><em>A Comparative Analysis of Optimized Deep Learning Transformer Models for Epileptic Seizure Detection using EEG Signals</em></p>
+        <p class="text-xs sm:text-sm text-slate-400 mt-2">Journal of Intelligent &amp; Fuzzy Systems · Manuscript ID: IFS-26-1542</p>
+        <p class="text-xs text-slate-400 mt-2">The manuscript is submitted and has not been reported as accepted or published.</p>
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <a href="https://github.com/mr-hmxa/eeg-transformer-optimization" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-sky-400 hover:bg-sky-300 text-base-950 font-semibold text-xs sm:text-sm transition"><i class="fa-brands fa-github"></i> View MATLAB Code &amp; Project Repository</a>
+        <a href="https://github.com/mr-hmxa/eeg-transformer-optimization/tree/main/documentation" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-base-800 hover:bg-base-750 text-slate-100 border border-slate-400/20 font-medium text-xs sm:text-sm transition"><i class="fa-solid fa-book-open text-sky-400"></i> Research Documentation</a>
+      </div>
+    </article>
+
+    <div class="pt-2">
+      <button onclick="navigateTo('home', 'projects')" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-sky-400 hover:bg-sky-300 text-base-950 font-semibold text-sm transition cursor-pointer"><i class="fa-solid fa-arrow-left"></i> Back to Projects</button>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- ===================================================================== -->
-  <!-- VIEW 2: PROJECT 2 — MULTI-DATASET EEG ENTROPY ANALYSIS                -->
-  <!-- ===================================================================== -->
   <section id="view-project-2" class="page-view hidden pb-24">
     <div class="bg-subtle-grid border-b border-slate-400/10 py-14 sm:py-20">
       <div class="max-w-5xl mx-auto px-5 sm:px-8">
