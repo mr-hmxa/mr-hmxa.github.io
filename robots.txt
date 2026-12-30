@@ -1,0 +1,14 @@
+# Allow search engine crawlers
+User-agent: *
+Allow: /
+
+# Allow ChatGPT Search crawler
+User-agent: OAI-SearchBot
+Allow: /
+
+# Do not allow model-training crawler
+User-agent: GPTBot
+Disallow: /
+
+# Website sitemap
+Sitemap: https://mr-hmxa.github.io/sitemap.xml
